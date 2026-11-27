@@ -80,20 +80,24 @@ def test_init_creates_research_templates_and_online_claim_directives(tmp_path):
 
     sources = (project / "research" / "sources.md").read_text(encoding="utf-8")
     verification = (project / "research" / "verification.md").read_text(encoding="utf-8")
-    for field in ("Canonical URL", "Title", "Provider", "Retrieval", "Freshness"):
+    for field in ("Source ID", "Canonical URL", "Title", "Provider", "Retrieval",
+                  "Freshness", "Supports claims"):
         assert field in sources
-    assert "cv_data.py" in verification
+    for field in ("Claim ID", "Status: UNVERIFIED", "What needs checking"):
+        assert field in verification
 
     agents = (project / "AGENTS.md").read_text(encoding="utf-8").lower()
     assert "reusable-data-search" in agents
     for phrase in ("one citation per claim", "canonical url", "title", "provider",
-                   "retrieval time", "freshness", "deduplicate",
-                   "research/sources.md", "research/verification.md"):
+                   "retrieval time", "freshness", "deduplicate", "10 sources",
+                   "5,000 output characters", "research/sources.md",
+                   "research/verification.md"):
         assert phrase in agents
 
     readme = (project / "README.md").read_text(encoding="utf-8")
-    assert "research/sources.md" in readme
-    assert "research/verification.md" in readme
+    for phrase in ("AGENTS.md", "reusable-data-search", "research/sources.md",
+                   "research/verification.md"):
+        assert phrase in readme
 
 
 def test_init_asks_before_overwriting_existing_project(tmp_path):
