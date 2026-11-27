@@ -13,9 +13,11 @@ from pathlib import Path
 import pytest
 
 
-def run(*args: str, cwd: Path | None = None) -> subprocess.CompletedProcess:
+def run(*args: str, cwd: Path | None = None,
+        input_text: str | None = None) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, *args], cwd=str(cwd) if cwd else None,
-                          capture_output=True, text=True, timeout=300)
+                          input=input_text, capture_output=True, text=True,
+                          timeout=300)
 
 
 def test_module_entry_point_reports_a_version():
@@ -57,12 +59,57 @@ def test_init_then_build_then_qa(tmp_path):
     assert "checked" in checked.stdout
 
 
-def test_init_refuses_to_overwrite_without_force(tmp_path):
+def test_init_creates_person_project_layout(tmp_path):
+    project = tmp_path / "person"
+    result = run("-m", "cvkit", "init", str(project))
+    assert result.returncode == 0, result.stderr
+    assert (project / "cv_data.py").is_file()
+    assert (project / "AGENTS.md").is_file()
+    assert (project / "README.md").is_file()
+    assert (project / ".gitignore").read_text(encoding="utf-8") == "out/\n"
+    assert (project / "assets").is_dir()
+    assert (project / "research").is_dir()
+    assert not (project / "assets" / ".gitkeep").exists()
+    assert not (project / ".git").exists()
+
+
+def test_init_asks_before_overwriting_existing_project(tmp_path):
     project = tmp_path / "again"
     assert run("-m", "cvkit", "init", str(project)).returncode == 0
-    second = run("-m", "cvkit", "init", str(project))
-    assert second.returncode == 1
-    assert "already exists" in second.stdout
+    data_file = project / "cv_data.py"
+    original = data_file.read_text(encoding="utf-8")
+
+    declined = run("-m", "cvkit", "init", str(project), input_text="n\n")
+    assert declined.returncode == 1
+    assert "overwrite" in declined.stdout.lower()
+    assert data_file.read_text(encoding="utf-8") == original
+
+    accepted = run("-m", "cvkit", "init", str(project), input_text="y\n")
+    assert accepted.returncode == 0, accepted.stderr
+    assert data_file.read_text(encoding="utf-8") == original
+
+    forced = run("-m", "cvkit", "init", str(project), "--force")
+    assert forced.returncode == 0, forced.stderr
+
+
+def test_init_overwrites_only_generated_files(tmp_path):
+    project = tmp_path / "keep"
+    assert run("-m", "cvkit", "init", str(project)).returncode == 0
+    data_file = project / "cv_data.py"
+    data_file.write_text("edited\n", encoding="utf-8")
+    unrelated = project / "notes.txt"
+    unrelated.write_text("keep me\n", encoding="utf-8")
+
+    accepted = run("-m", "cvkit", "init", str(project), input_text="y\n")
+    assert accepted.returncode == 0, accepted.stderr
+    assert data_file.read_text(encoding="utf-8") != "edited\n"
+    assert unrelated.read_text(encoding="utf-8") == "keep me\n"
+
+    data_file.write_text("edited again\n", encoding="utf-8")
+    forced = run("-m", "cvkit", "init", str(project), "--force")
+    assert forced.returncode == 0, forced.stderr
+    assert data_file.read_text(encoding="utf-8") != "edited again\n"
+    assert unrelated.read_text(encoding="utf-8") == "keep me\n"
 
 
 def test_build_without_a_data_file_explains_itself(tmp_path):

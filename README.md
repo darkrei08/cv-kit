@@ -56,7 +56,7 @@ install on each system.
 ```bash
 pip install -e .            # from a clone of this repository
 
-cvkit init my-cv            # scaffold a data file and asset folders
+cvkit init my-cv            # scaffold a person project with data file, docs and folders
 # edit my-cv/cv_data.py with your real facts
 cvkit build my-cv -o out    # document variants + exports
 cvkit qa out --expect-pages 2
