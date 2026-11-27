@@ -73,6 +73,29 @@ def test_init_creates_person_project_layout(tmp_path):
     assert not (project / ".git").exists()
 
 
+def test_init_creates_research_templates_and_online_claim_directives(tmp_path):
+    project = tmp_path / "research-project"
+    result = run("-m", "cvkit", "init", str(project))
+    assert result.returncode == 0, result.stderr
+
+    sources = (project / "research" / "sources.md").read_text(encoding="utf-8")
+    verification = (project / "research" / "verification.md").read_text(encoding="utf-8")
+    for field in ("Canonical URL", "Title", "Provider", "Retrieval", "Freshness"):
+        assert field in sources
+    assert "cv_data.py" in verification
+
+    agents = (project / "AGENTS.md").read_text(encoding="utf-8").lower()
+    assert "reusable-data-search" in agents
+    for phrase in ("one citation per claim", "canonical url", "title", "provider",
+                   "retrieval time", "freshness", "deduplicate",
+                   "research/sources.md", "research/verification.md"):
+        assert phrase in agents
+
+    readme = (project / "README.md").read_text(encoding="utf-8")
+    assert "research/sources.md" in readme
+    assert "research/verification.md" in readme
+
+
 def test_init_asks_before_overwriting_existing_project(tmp_path):
     project = tmp_path / "again"
     assert run("-m", "cvkit", "init", str(project)).returncode == 0
