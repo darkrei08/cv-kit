@@ -91,7 +91,9 @@ def _skills_block(cv: CV) -> str:
     if cv.personal_skills:
         out.append(f"<h2>{escape(cv.label('personal_skills'))}</h2>"
                    + _ul(cv.personal_skills))
-    return "".join(out)
+    if not out:
+        return ""
+    return f'<div class="keep-together">{"".join(out)}</div>'
 
 
 def _licences_block(cv: CV) -> str:

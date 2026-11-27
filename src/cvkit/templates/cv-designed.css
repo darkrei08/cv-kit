@@ -113,6 +113,8 @@ li .lead { font-weight: bold; color: #14395F; }
 
 .job { page-break-inside: avoid; }
 
+.keep-together { page-break-inside: avoid; }
+
 .small { font-size: 8.5pt; color: #5B6770; }
 
 .profile {
