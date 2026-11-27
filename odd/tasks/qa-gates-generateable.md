@@ -15,9 +15,9 @@ Assumption selected by the parent from the existing code and the ticket: correct
 ## Tasks
 
 - T1 [parent, done] Reconcile ticket #7 with `qa.py`, `cli.py`, knowledge docs, and existing tests; record the gate policy. Commit: n/a.
-- T2 [parent, done] Implement the smallest public QA behavior for blocking correctness failures and non-blocking warnings. Specs: S1-S2. Commit: pending (tests RED/GREEN observed).
-- T3 [parent, done] Add public-interface tests and update the QA documentation/help text for the selected policy. Specs: S1-S2. Commit: pending (focused QA/CLI tests passed).
-- T4 [parent, in_progress] Run focused tests, the full suite, review the work-unit, and resolve #7 with evidence. Specs: S1-S2. Commit: pending.
+- T2 [parent, done] Implement the smallest public QA behavior for blocking correctness failures and non-blocking warnings. Specs: S1-S2. Commit: 38717f3.
+- T3 [parent, done] Add public-interface tests and update the QA documentation/help text for the selected policy. Specs: S1-S2. Commit: 38717f3.
+- T4 [parent, done] Run focused tests, the full suite, review the work-unit, and resolve #7 with evidence. Specs: S1-S2. Commit: cd3034d (review correction; issue comment posted, issue remains open pending human closure).
 
 ## Log
 
@@ -57,3 +57,6 @@ Al termine, fornisci un riepilogo di tutti i ticket implementati e dei problemi 
 - L2: User delegated the four QA-gate choices to the parent with the exact response `trova la migliore soluzione`. The parent selected: page count, text layer, printable area, and unauthorized forbidden-token failures block; contrast, greyscale, and source verification warn until reliable automatic checks exist.
 - L3: T2 implementation: `qa_cv` now runs `validate(cv, variant="designed")` into the model report, so model errors make `Report.ok` false; non-empty verification notes become warning-level `unverified-claim` findings. Focused `tests/test_qa.py` passed.
 - L4: T3 added regression coverage for blocking model errors and warning-only verification notes, documented the block/warn policy in `docs/knowledge/ats-constraints.md`, and exposed the policy in `cvkit qa --help`.
+- L5: Independent verification found a real CLI bug: `cmd_qa` did not resolve relative `assets/...` paths before model validation. Commit `cd3034d` fixes this and adds CLI exit-code coverage plus PyMuPDF-backed page-count, text-layer, printable-area, and forbidden-token tests.
+- L6: Work-unit slice boundary recorded: commit `38717f3` was 567 authored lines since `origin/main`; correction commit `cd3034d` brought the cumulative branch total to 642 authored lines. The changes are split into focused commits; publishing shape remains a separate decision.
+- L7: Final independent verification passed S1 after `cd3034d`. Full verification passed with PyMuPDF: 67 tests, Ruff, compileall, and the demo build. Evidence was posted to issue #7 at https://github.com/darkrei08/cv-kit/issues/7#issuecomment-7225702007. Issue #7 remains open because human approval is required before closure.
