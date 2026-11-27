@@ -40,6 +40,13 @@ def test_help_lists_every_command():
         assert command in result.stdout
 
 
+def test_qa_help_states_gate_severity():
+    result = run("-m", "cvkit", "qa", "--help")
+    assert result.returncode == 0
+    assert "errors block generation" in result.stdout
+    assert "warnings do not" in result.stdout
+
+
 def test_init_then_build_then_qa(tmp_path):
     project = tmp_path / "my-cv"
     assert run("-m", "cvkit", "init", str(project)).returncode == 0

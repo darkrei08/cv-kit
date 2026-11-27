@@ -394,7 +394,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_build.add_argument("--prefix", default=None, help="override the file-name stem")
     p_build.set_defaults(func=cmd_build)
 
-    p_qa = sub.add_parser("qa", help="check the produced files")
+    p_qa = sub.add_parser(
+        "qa",
+        help="check the produced files; errors block generation, warnings do not",
+        description="check the produced files; errors block generation, warnings do not",
+    )
     p_qa.add_argument("target", nargs="?", default="out")
     p_qa.add_argument("--directory", default=None,
                       help="project directory, to read the expected forbidden fields")

@@ -54,6 +54,27 @@ def test_missing_file_is_reported_not_ignored(tmp_path):
     assert "missing-file" in codes
 
 
+def test_model_errors_block_qa(tmp_path):
+    cv = make_cv(tmp_path)
+    cv.contact.email = ""
+
+    reports = qa_cv(cv, {})
+
+    assert not reports[0].ok
+    assert "missing-email" in {f.code for f in reports[0].findings}
+
+
+def test_verification_notes_are_warnings_not_blocks(tmp_path):
+    cv = make_cv(tmp_path)
+    cv.verification_notes = [("Claim", "Check the source before publishing")]
+
+    reports = qa_cv(cv, {})
+
+    assert reports[0].ok
+    finding = next(f for f in reports[0].findings if f.code == "unverified-claim")
+    assert finding.level == "warning"
+
+
 def test_portal_variants_are_recognised_by_name():
     from cvkit.qa import is_portal_variant
 

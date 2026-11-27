@@ -31,6 +31,26 @@ The ATS preset is black on white (`src/cvkit/theme.py:14-16`): a print decision,
 
 ## What the pipeline asserts
 
+`cvkit qa` returns a non-zero status when a blocking finding exists. The generation
+pipeline must stop on these errors; warning findings remain visible but do not fail
+the run.
+
+### Blocking gates
+
+- model validation errors, including missing required contact or work-history data;
+- page-count violations;
+- missing or unreadable PDF text layers;
+- content outside the printable area;
+- tables, images or hidden text containers in portal variants;
+- forbidden personal-data tokens in portal variants;
+- missing output files or missing declared assets.
+
+### Warning-only checks
+
+- unresolved `verification_notes`, reported as `unverified-claim`;
+- contrast and greyscale legibility, which still require visual review because no
+  reliable automatic check is implemented in `cvkit qa`.
+
 | Check | Assertion | Implemented in |
 |---|---|---|
 | Page count | equals the declared expectation (2 for CV variants) | `src/cvkit/qa.py:143-146` |
