@@ -1,0 +1,129 @@
+"""Tests for document analysis and the separated CV update artifacts."""
+from __future__ import annotations
+
+import json
+
+import pytest
+from docx import Document
+from test_build import make_cv
+
+from cvkit.ingest import (
+    DocumentReadError,
+    analyse_documents,
+    apply_suggestions,
+    read_document,
+    update_project,
+)
+
+
+def test_read_text_document_preserves_text_and_extracts_signals(tmp_path):
+    path = tmp_path / "profile.txt"
+    path.write_text("Maria Rossi\n maria.rossi@example.com\n+39 333 444 5566\n", encoding="utf-8")
+
+    document = read_document(path)
+
+    assert document.text.startswith("Maria Rossi")
+    assert document.signals["emails"] == ["maria.rossi@example.com"]
+    assert document.signals["phones"] == ["+39 333 444 5566"]
+    assert document.sha256
+
+
+def test_read_pdf_document_extracts_text(tmp_path):
+    pymupdf = pytest.importorskip("pymupdf")
+    path = tmp_path / "history.pdf"
+    source = pymupdf.open()
+    source.new_page().insert_text((72, 72), "Esperienza professionale 2020")
+    source.save(path)
+    source.close()
+
+    document = read_document(path)
+
+    assert "Esperienza professionale 2020" in document.text
+    assert document.media_type == "application/pdf"
+
+
+def test_read_docx_document_extracts_paragraphs_and_tables(tmp_path):
+    path = tmp_path / "history.docx"
+    source = Document()
+    source.add_paragraph("Esperienza professionale")
+    table = source.add_table(rows=1, cols=2)
+    table.cell(0, 0).text = "2020"
+    table.cell(0, 1).text = "Azienda S.r.l."
+    source.save(path)
+
+    document = read_document(path)
+
+    assert "Esperienza professionale" in document.text
+    assert "2020 | Azienda S.r.l." in document.text
+
+
+def test_unsupported_or_empty_documents_fail_clearly(tmp_path):
+    unsupported = tmp_path / "photo.jpg"
+    unsupported.write_bytes(b"not a document")
+    empty = tmp_path / "empty.txt"
+    empty.write_text("   ", encoding="utf-8")
+
+    with pytest.raises(DocumentReadError, match="unsupported extension"):
+        read_document(unsupported)
+    with pytest.raises(DocumentReadError, match="contains no extractable text"):
+        read_document(empty)
+
+
+def test_analysis_proposes_exact_contact_data_without_mutating_cv(tmp_path):
+    cv = make_cv(tmp_path)
+    cv.contact.email = ""
+    document = read_document(_write(tmp_path / "source.txt", "maria@example.com"))
+
+    suggestions = analyse_documents(cv, [document])
+
+    email = next(item for item in suggestions if item.field == "contact.email")
+    assert email.proposed_value == "maria@example.com"
+    assert email.status == "PROPOSED"
+    assert cv.contact.email == ""
+
+
+def test_accepted_suggestions_are_the_only_values_applied(tmp_path):
+    cv = make_cv(tmp_path)
+    cv.contact.email = ""
+    document = read_document(_write(tmp_path / "source.txt", "maria@example.com"))
+    suggestions = analyse_documents(cv, [document])
+
+    unchanged, applied = apply_suggestions(cv, suggestions)
+    email = next(item for item in suggestions if item.field == "contact.email")
+    email.status = "ACCEPTED"
+    changed, applied = apply_suggestions(cv, suggestions)
+
+    assert unchanged.contact.email == ""
+    assert applied == [email.id]
+    assert changed.contact.email == "maria@example.com"
+
+
+def test_update_project_writes_layers_and_pdf(tmp_path):
+    pytest.importorskip("weasyprint")
+    cv = make_cv(tmp_path)
+    source = _write(tmp_path / "source.md", "maria@example.com\nEsperienza 2020")
+
+    result = update_project(cv, tmp_path, [source], output_dir=tmp_path / "out")
+
+    assert result.pdf.exists()
+    assert (tmp_path / "research" / "extracted" / "source.md").exists()
+    assert (tmp_path / "research" / "suggestions.json").exists()
+    assert (tmp_path / "research" / "suggestions.md").exists()
+    final = json.loads((tmp_path / "research" / "final-content.json").read_text())
+    assert final["applied_suggestions"] == []
+    assert final["cv"]["contact"]["name"] == cv.contact.name
+
+    suggestions_path = tmp_path / "research" / "suggestions.json"
+    suggestions = json.loads(suggestions_path.read_text())
+    next(item for item in suggestions if item["field"] == "contact.email")["status"] = "ACCEPTED"
+    suggestions_path.write_text(json.dumps(suggestions, ensure_ascii=False, indent=2) + "\n")
+    applied = update_project(cv, tmp_path, [], output_dir=tmp_path / "applied", apply=True)
+    final = json.loads((tmp_path / "research" / "final-content.json").read_text())
+    assert applied.applied_suggestions == ("SUG-001",)
+    assert final["cv"]["contact"]["email"] == "maria@example.com"
+    assert "Status: `ACCEPTED`" in (tmp_path / "research" / "suggestions.md").read_text()
+
+
+def _write(path, text):
+    path.write_text(text, encoding="utf-8")
+    return path
