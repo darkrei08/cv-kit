@@ -46,6 +46,34 @@ def test_designed_skills_are_kept_together(tmp_path):
     assert html.count('<div class="tail-column">') == 2
     assert "display: table" in css
     assert "display: table-cell" in css
+    assert "padding-left: 4mm" in css
     tail_rule = re.search(r"\.designed-tail\s*\{([^}]*)\}", css)
     assert tail_rule is not None
     assert "page-break-inside: avoid" in tail_rule.group(1)
+
+
+def test_designed_tail_is_not_used_by_ats_or_empty_documents(tmp_path):
+    ats = render_html(make_cv(), tmp_path / "ats.html", designed=False).read_text(
+        encoding="utf-8")
+    assert 'class="designed-tail"' not in ats
+    assert "Competenze tecniche" in ats
+
+    empty = CV(contact=Contact(name="Empty Person"))
+    designed = render_html(empty, tmp_path / "empty.html", designed=True).read_text(
+        encoding="utf-8")
+    assert 'class="designed-tail"' not in designed
+    assert "{{TAIL}}" not in designed
+
+
+def test_designed_html_includes_personal_data(tmp_path):
+    cv = make_cv()
+    cv.contact.address = "Via Test 1"
+    cv.contact.personal = {"Data di nascita": "01/01/1980"}
+    html = render_html(cv, tmp_path / "designed.html", designed=True).read_text(
+        encoding="utf-8")
+
+    assert "Via Test 1" in html
+    assert "Dati personali" in html
+    assert "Data di nascita" in html
+    assert "01/01/1980" in html
+    assert '<table class="facts">' in html

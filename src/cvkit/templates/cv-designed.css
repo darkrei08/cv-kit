@@ -128,7 +128,7 @@ li .lead { font-weight: bold; color: #14395F; }
   vertical-align: top;
 }
 
-.tail-column + .tail-column { padding-left: 8mm; }
+.tail-column + .tail-column { padding-left: 4mm; }
 
 .small { font-size: 8.5pt; color: #5B6770; }
 

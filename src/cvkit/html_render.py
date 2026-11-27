@@ -47,6 +47,17 @@ def _profile_block(cv: CV) -> str:
             f"<div class=\"profile\"><p>{escape(cv.profile)}</p></div>")
 
 
+def _personal_block(cv: CV) -> str:
+    if not cv.contact.personal:
+        return ""
+    rows = "".join(
+        f"<tr><th>{escape(label)}</th><td>{escape(value)}</td></tr>"
+        for label, value in cv.contact.personal.items()
+    )
+    return (f"<h2>{escape(cv.label('personal'))}</h2>"
+            f'<table class="facts"><tbody>{rows}</tbody></table>')
+
+
 def _experience_block(cv: CV) -> str:
     if not cv.experience:
         return ""
@@ -147,8 +158,8 @@ def render_html(cv: CV, path: str | Path, *, designed: bool = False,
     headline = f"<p class=\"headline\">{escape(contact.headline)}</p>" if contact.headline else ""
     subheadline = (f"<p class=\"subheadline\">{escape(contact.subheadline)}</p>"
                    if contact.subheadline else "")
-    contact_line = " · ".join(x for x in (contact.location, contact.phone,
-                                          contact.email) if x)
+    location = contact.address if designed and contact.address else contact.location
+    contact_line = " · ".join(x for x in (location, contact.phone, contact.email) if x)
     notice = cv.privacy_notice or cv.label("gdpr")
     footer = (f"<p class=\"small notice\">{escape(notice)}</p>" if notice else "")
 
@@ -160,6 +171,7 @@ def render_html(cv: CV, path: str | Path, *, designed: bool = False,
         "{{NAME}}": escape(contact.name),
         "{{HEADLINE}}": headline + subheadline,
         "{{CONTACT}}": f"<p class=\"contact\">{escape(contact_line)}</p>",
+        "{{PERSONAL}}": _personal_block(cv) if designed else "",
         "{{PROFILE}}": _profile_block(cv),
         "{{EXPERIENCE}}": _experience_block(cv),
         "{{EDUCATION}}": "" if designed else _education_block(cv),
