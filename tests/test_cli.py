@@ -80,18 +80,18 @@ def test_init_creates_research_templates_and_online_claim_directives(tmp_path):
 
     sources = (project / "research" / "sources.md").read_text(encoding="utf-8")
     verification = (project / "research" / "verification.md").read_text(encoding="utf-8")
-    for field in ("Source ID", "Canonical URL", "Title", "Provider", "Retrieval",
-                  "Freshness", "Supports claims"):
+    for field in ("Source ID", "Claim ID", "Canonical URL", "Title", "Provider",
+                  "Retrieval", "Freshness", "Supports claims"):
         assert field in sources
     for field in ("Claim ID", "Status: UNVERIFIED", "What needs checking"):
         assert field in verification
 
     agents = (project / "AGENTS.md").read_text(encoding="utf-8").lower()
     assert "reusable-data-search" in agents
-    for phrase in ("one citation per claim", "canonical url", "title", "provider",
-                   "retrieval time", "freshness", "deduplicate", "10 sources",
-                   "5,000 output characters", "research/sources.md",
-                   "research/verification.md"):
+    for phrase in ("humans and agents", "one citation per claim", "claim id",
+                   "source id", "canonical url", "title", "provider", "retrieval time",
+                   "freshness", "deduplicate", "10 sources", "5,000 output characters",
+                   "research/sources.md", "research/verification.md"):
         assert phrase in agents
 
     readme = (project / "README.md").read_text(encoding="utf-8")
