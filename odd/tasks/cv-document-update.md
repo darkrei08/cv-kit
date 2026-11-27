@@ -31,10 +31,10 @@ Branch: feature/person-cv-init-scaffold. Delivery: one reviewable work unit per 
 ## Tasks
 
 - T1 [parent, done] Reconcile existing CLI, model, document readers, guide, PDF exporters, and knowledge sources. Specs: S1-S4. Commit: n/a.
-- T2 [parent, done] Implement deterministic document extraction with clear unsupported/unreadable errors. Specs: S2, S3. Commit: pending.
-- T3 [parent, done] Persist extracted evidence and suggestions separately with provenance and no automatic writes to `cv_data.py`. Specs: S2. Commit: pending.
-- T4 [parent, done] Wire the existing Italian/European guidance and final PDF build into the user-facing flow. Specs: S2, S3. Commit: pending.
-- T5 [parent, done] Add public-interface tests and documentation while preserving existing commands. Specs: S2-S4. Commit: pending (focused and full tests pass).
+- T2 [parent, done] Implement deterministic document extraction with clear unsupported/unreadable errors. Specs: S2, S3. Commit: 5d20a80.
+- T3 [parent, done] Persist extracted evidence and suggestions separately with provenance and no automatic writes to `cv_data.py`. Specs: S2. Commit: 5d20a80.
+- T4 [parent, done] Wire the existing Italian/European guidance and final PDF build into the user-facing flow. Specs: S2, S3. Commit: 04778fd.
+- T5 [parent, done] Add public-interface tests and documentation while preserving existing commands. Specs: S2-S4. Commit: 04778fd.
 - T6 [parent, in_progress] Run focused/full verification, independent review if required, and record limits. Specs: S3-S4. Commit: pending.
 
 ## Log
@@ -43,6 +43,7 @@ Branch: feature/person-cv-init-scaffold. Delivery: one reviewable work unit per 
 - L2: User authorized implementation with the objective, context, requirements, verification, and output contract recorded verbatim in S1-S4.
 - L3: T2-T4 implementation is present in `src/cvkit/ingest.py` and `cvkit update`: deterministic TXT/MD/DOCX/PDF extraction, structured suggestions with source IDs and statuses, separate final-content snapshot, existing Italian/European guide references, and HTML/WeasyPrint PDF output. Focused ingest and CLI tests pass; Ruff is clean.
 - L4: T5 added `tests/test_ingest.py`, CLI flow/error coverage, README usage, architecture boundaries, and the `update` command help. Full local Python verification and an explicit `--apply` flow pass; no existing `cv_data.py` is modified by the update command.
+- L5: Work was split into reviewable slices: core extraction/artifacts/tests in `5d20a80` (534 authored lines), then CLI/docs/tests in `04778fd` (152 authored lines). The feature document is carried by the CLI/docs slice.
 
 ## Design decisions
 
