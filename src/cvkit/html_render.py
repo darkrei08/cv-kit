@@ -53,10 +53,11 @@ def _personal_block(cv: CV) -> str:
     pairs = list(cv.contact.personal.items())
     rows = []
     for index in range(0, len(pairs), 2):
+        current = pairs[index:index + 2]
         cells = []
-        for label, value in pairs[index:index + 2]:
-            cells.append(f"<th>{escape(label)}</th><td>{escape(value)}</td>")
-        if len(cells) == 2:
+        for label, value in current:
+            cells.extend((f"<th>{escape(label)}</th>", f"<td>{escape(value)}</td>"))
+        if len(current) == 1:
             cells.extend(("<th></th>", "<td></td>"))
         rows.append(f"<tr>{''.join(cells)}</tr>")
     return (f"<h2>{escape(cv.label('personal'))}</h2>"

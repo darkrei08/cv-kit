@@ -85,6 +85,8 @@ def test_designed_html_includes_personal_data(tmp_path):
     assert "Stato civile" in html
     assert '<table class="facts">' in html
     assert html.count("<tr>") == 1
+    assert html.count("<th>") == 2
+    assert html.count("<td>") == 2
 
 
 def test_designed_tail_uses_one_column_when_right_side_is_empty(tmp_path):
