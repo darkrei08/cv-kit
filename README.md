@@ -60,6 +60,7 @@ cvkit init my-cv            # scaffold a person project with data file, docs and
 # edit my-cv/cv_data.py with your real facts
 cvkit build my-cv -o out    # document variants + exports
 cvkit qa out --expect-pages 2
+cvkit update my-cv source.docx -o out  # analyse a source and create a reviewed PDF
 ```
 
 Everything is driven by one data file. A minimal CV:
@@ -105,6 +106,29 @@ cv = CV(
 | `letters` | speculative and advertised applications | one page, facts only, direct closing |
 | `appendix` | portal and public-form fields | full contract list, dates, qualification codes |
 | `guide` | the candidate's own instructions | channel by channel, print settings, checklist |
+
+## Update from source documents
+
+Use `cvkit update` when a person supplies a work-history document, an existing CV, or
+other supporting text. The command supports `.docx`, `.pdf`, `.md`, and `.txt` files
+and stays offline:
+
+```bash
+cvkit update my-cv source.docx old-cv.pdf -o out
+# review my-cv/research/suggestions.json and change selected statuses to ACCEPTED
+cvkit update my-cv --apply -o out
+```
+
+The three layers remain separate:
+
+- `research/extracted/` stores verbatim text, detected signals, and a SHA-256 source hash;
+- `research/suggestions.json` and `suggestions.md` store proposed changes with source IDs
+  and `PROPOSED`, `ACCEPTED`, or `REJECTED` status;
+- `research/final-content.json` stores the content snapshot used for the generated PDF.
+
+The command never edits `cv_data.py`, never invents facts, and reports unreadable or
+unsupported documents before producing an update. The final PDF uses the existing HTML
+print route and the Italian/European guidance in `docs/knowledge/` and `guide.py`.
 
 ## Quality checks
 

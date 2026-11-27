@@ -43,6 +43,7 @@ theme.py             variants.py             model.py
 | `builder.py` | assembly and file naming | page-level layout details |
 | `exporters.py` | converting files, and which tool exists where | a CV |
 | `qa.py` | measuring files and questioning claims | how a document was produced |
+| `ingest.py` | offline source extraction, suggestions, provenance and update snapshots | network services or automatic source edits |
 | `diagrams.py`, `html_render.py` | one alternative rendering each | the others |
 | `guide.py` | the channel and print advice given to a candidate | the candidate's data |
 
@@ -107,6 +108,7 @@ it forbidden in the portal variants. A hand-maintained deny-list would rot.
 | add a colour scheme | a `Palette`, `PageSpec`, `TypeScale` and an entry in `PRESETS` in `theme.py` |
 | add a language | section labels in `LABELS`, plus a translated `CV` passed as `translations` |
 | add an export format | a function in `exporters.py` and an entry in the plan |
+| add a source-driven update | `ingest.py` plus the `update` CLI command; keep extracted evidence, suggestions and final content separate |
 | change a rule | a check in `model.validate` or `qa.py`; the knowledge documents explain why it exists |
 
 ## What is deliberately absent

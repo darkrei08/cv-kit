@@ -4,6 +4,7 @@
     cvkit init my-cv                  scaffold a project
     cvkit build my-cv -o out          build every document and export it
     cvkit qa out                      check what was produced
+    cvkit update my-cv source.docx    analyse sources and create a reviewed PDF
     cvkit diagram my-cv -o out        render the career timeline
     cvkit html my-cv -o out           render the HTML variant
 
@@ -21,6 +22,7 @@ from pathlib import Path
 from . import exporters
 from .builder import DEFAULT_PLAN, build_all, build_single, resolve_assets
 from .exporters import export_text
+from .ingest import DocumentReadError, UpdateError, update_project
 from .model import CV
 from .qa import default_forbidden_tokens, qa_cv
 
@@ -324,6 +326,30 @@ def cmd_qa(args) -> int:
     return 1 if failed else 0
 
 
+def cmd_update(args) -> int:
+    directory, cv, _, _ = load_project(args.project)
+    resolve_assets(cv, directory)
+    documents = [Path(path).expanduser().resolve() for path in args.documents]
+    try:
+        result = update_project(
+            cv,
+            directory,
+            documents,
+            output_dir=args.output,
+            apply=args.apply,
+        )
+    except (DocumentReadError, UpdateError, RuntimeError) as exc:
+        print(f"update failed: {exc}", file=sys.stderr)
+        return 1
+    print(f"extracted {len(result.extracted)} document(s)")
+    print(f"suggestions: {result.suggestions}")
+    print(f"final content: {result.final_content}")
+    print(f"written {result.pdf}")
+    if result.applied_suggestions:
+        print(f"applied: {', '.join(result.applied_suggestions)}")
+    return 0
+
+
 def cmd_diagram(args) -> int:
     directory, cv, _, timeline = load_project(args.directory)
     if not timeline:
@@ -409,6 +435,20 @@ def build_parser() -> argparse.ArgumentParser:
     p_qa.add_argument("--expect-pages", type=int, default=None,
                       help="expected page count for ATS files (default 2)")
     p_qa.set_defaults(func=cmd_qa)
+
+    p_update = sub.add_parser(
+        "update",
+        help="analyse source documents and create a reviewed CV update PDF",
+        description=("Analyse DOCX, PDF, Markdown, or text sources. Extracted text, "
+                     "suggestions, and final content stay in separate artifacts. "
+                     "Use --apply only after accepting suggestions."),
+    )
+    p_update.add_argument("project", nargs="?", default=".")
+    p_update.add_argument("documents", nargs="*", help="source document paths")
+    p_update.add_argument("-o", "--output", default="out")
+    p_update.add_argument("--apply", action="store_true",
+                          help="apply ACCEPTED suggestions from research/suggestions.json")
+    p_update.set_defaults(func=cmd_update)
 
     p_diagram = sub.add_parser("diagram", help="render the career timeline")
     p_diagram.add_argument("directory", nargs="?", default=".")

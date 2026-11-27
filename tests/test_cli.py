@@ -36,7 +36,7 @@ def test_doctor_runs_and_names_the_backends():
 def test_help_lists_every_command():
     result = run("-m", "cvkit", "--help")
     assert result.returncode == 0
-    for command in ("init", "build", "qa", "diagram", "html", "single", "doctor"):
+    for command in ("init", "build", "qa", "update", "diagram", "html", "single", "doctor"):
         assert command in result.stdout
 
 
@@ -45,6 +45,38 @@ def test_qa_help_states_gate_severity():
     assert result.returncode == 0
     assert "errors block generation" in result.stdout
     assert "warnings do not" in result.stdout
+
+
+def test_update_analyzes_sources_and_creates_pdf_without_editing_source(tmp_path):
+    pytest.importorskip("weasyprint")
+    project = tmp_path / "person"
+    assert run("-m", "cvkit", "init", str(project)).returncode == 0
+    source = tmp_path / "history.txt"
+    source.write_text("maria@example.com\nEsperienza 2020", encoding="utf-8")
+    original = (project / "cv_data.py").read_text(encoding="utf-8")
+    out = tmp_path / "out"
+
+    result = run("-m", "cvkit", "update", str(project), str(source), "-o", str(out))
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "suggestions:" in result.stdout
+    assert next(out.glob("*_CV_UPDATED.pdf")).exists()
+    assert (project / "research" / "extracted" / "history.md").exists()
+    assert (project / "research" / "suggestions.json").exists()
+    assert (project / "research" / "final-content.json").exists()
+    assert (project / "cv_data.py").read_text(encoding="utf-8") == original
+
+
+def test_update_rejects_unsupported_documents(tmp_path):
+    project = tmp_path / "person"
+    assert run("-m", "cvkit", "init", str(project)).returncode == 0
+    source = tmp_path / "photo.jpg"
+    source.write_bytes(b"not a document")
+
+    result = run("-m", "cvkit", "update", str(project), str(source))
+
+    assert result.returncode == 1
+    assert "unsupported extension" in result.stderr
 
 
 def test_init_then_build_then_qa(tmp_path):
