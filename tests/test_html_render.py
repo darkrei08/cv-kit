@@ -46,6 +46,9 @@ def test_designed_skills_are_kept_together(tmp_path):
     assert html.count('<div class="tail-column">') == 2
     assert "display: table" in css
     assert "display: table-cell" in css
+    facts_th = re.search(r"\.facts th\s*\{([^}]*)\}", css)
+    assert facts_th is not None
+    assert "font-size: 9.2pt" in facts_th.group(1)
     assert "padding-left: 4mm" in css
     tail_rule = re.search(r"\.designed-tail\s*\{([^}]*)\}", css)
     assert tail_rule is not None
@@ -68,7 +71,10 @@ def test_designed_tail_is_not_used_by_ats_or_empty_documents(tmp_path):
 def test_designed_html_includes_personal_data(tmp_path):
     cv = make_cv()
     cv.contact.address = "Via Test 1"
-    cv.contact.personal = {"Data di nascita": "01/01/1980"}
+    cv.contact.personal = {
+        "Data di nascita": "01/01/1980",
+        "Stato civile": "Non dichiarato",
+    }
     html = render_html(cv, tmp_path / "designed.html", designed=True).read_text(
         encoding="utf-8")
 
@@ -76,4 +82,18 @@ def test_designed_html_includes_personal_data(tmp_path):
     assert "Dati personali" in html
     assert "Data di nascita" in html
     assert "01/01/1980" in html
+    assert "Stato civile" in html
     assert '<table class="facts">' in html
+    assert html.count("<tr>") == 1
+
+
+def test_designed_tail_uses_one_column_when_right_side_is_empty(tmp_path):
+    cv = make_cv()
+    cv.personal_skills = []
+    cv.education = []
+    cv.languages = []
+    cv.availability = []
+    html = render_html(cv, tmp_path / "skills-only.html", designed=True).read_text(
+        encoding="utf-8")
+
+    assert html.count('<div class="tail-column">') == 1

@@ -523,6 +523,7 @@ def _designed_tail(doc, cv: CV, styles, p: Preset, width: float):
             bullet(right, item.level, style=styles["bullet"], lead=item.name,
                    marker_color=p.palette.marker, lead_color=p.palette.primary)
         _bullets(right, cv.availability, styles, p)
+    keep_rows_together(table)
     return ensure_cell_content(table)
 
 

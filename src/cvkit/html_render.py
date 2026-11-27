@@ -50,12 +50,17 @@ def _profile_block(cv: CV) -> str:
 def _personal_block(cv: CV) -> str:
     if not cv.contact.personal:
         return ""
-    rows = "".join(
-        f"<tr><th>{escape(label)}</th><td>{escape(value)}</td></tr>"
-        for label, value in cv.contact.personal.items()
-    )
+    pairs = list(cv.contact.personal.items())
+    rows = []
+    for index in range(0, len(pairs), 2):
+        cells = []
+        for label, value in pairs[index:index + 2]:
+            cells.append(f"<th>{escape(label)}</th><td>{escape(value)}</td>")
+        if len(cells) == 2:
+            cells.extend(("<th></th>", "<td></td>"))
+        rows.append(f"<tr>{''.join(cells)}</tr>")
     return (f"<h2>{escape(cv.label('personal'))}</h2>"
-            f'<table class="facts"><tbody>{rows}</tbody></table>')
+            f'<table class="facts"><tbody>{"".join(rows)}</tbody></table>')
 
 
 def _experience_block(cv: CV) -> str:
@@ -142,6 +147,10 @@ def _designed_tail(cv: CV) -> str:
              + _languages_block(cv) + _availability_block(cv))
     if not left and not right:
         return ""
+    if not left:
+        return f'<div class="designed-tail"><div class="tail-column">{right}</div></div>'
+    if not right:
+        return f'<div class="designed-tail"><div class="tail-column">{left}</div></div>'
     return (f'<div class="designed-tail"><div class="tail-column">{left}</div>'
             f'<div class="tail-column">{right}</div></div>')
 

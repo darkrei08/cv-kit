@@ -80,6 +80,14 @@ def test_the_designed_variant_uses_photo_and_signature(tmp_path):
     assert len(document.tables) > 0
 
 
+def test_the_designed_tail_rows_do_not_split(tmp_path):
+    cv = make_cv(tmp_path)
+    path = build_single(cv, "designed", tmp_path / "designed.docx")
+    document = Document(str(path))
+    assert any("w:cantSplit" in row._tr.xml
+               for table in document.tables for row in table.rows)
+
+
 def test_build_all_writes_the_expected_files_without_pdf(tmp_path):
     cv = make_cv(tmp_path)
     result = build_all(cv, tmp_path / "out", exports=("docx",))
