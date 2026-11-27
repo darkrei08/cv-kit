@@ -1,12 +1,13 @@
 """Tests for the quality checks and the export helpers."""
 from pathlib import Path
 
+import pytest
 from docx import Document
 from test_build import make_cv
 
 from cvkit.builder import _stem
 from cvkit.exporters import backends, export_text
-from cvkit.qa import default_forbidden_tokens, inspect_docx, qa_cv
+from cvkit.qa import default_forbidden_tokens, inspect_docx, inspect_pdf, qa_cv
 
 
 def test_docx_with_a_table_fails_the_portal_check(tmp_path):
@@ -131,6 +132,39 @@ def test_pdf_report_without_a_pdf_file_is_a_clean_error(tmp_path):
     report = inspect_docx(tmp_path / "nothing.docx") if (tmp_path / "nothing.docx").exists() \
         else None
     assert report is None
+
+
+def test_pdf_page_and_forbidden_token_gates_block(tmp_path):
+    pymupdf = pytest.importorskip("pymupdf")
+    path = tmp_path / "ATS.pdf"
+    document = pymupdf.open()
+    page = document.new_page()
+    page.insert_text((72, 72), "ordinary text " * 50)
+    page.insert_text((72, 100), "SECRET-VALUE")
+    document.save(str(path))
+    document.close()
+
+    report = inspect_pdf(path, expect_pages=2, forbid_tokens=("SECRET-VALUE",))
+
+    assert not report.ok
+    assert {"page-count", "forbidden-token"} <= {f.code for f in report.findings}
+
+
+def test_pdf_printable_area_and_text_layer_gates_block(tmp_path):
+    pymupdf = pytest.importorskip("pymupdf")
+    overflow = tmp_path / "overflow.pdf"
+    document = pymupdf.open()
+    page = document.new_page()
+    page.insert_text((72, 830), "text outside the printable area")
+    document.save(str(overflow))
+    document.close()
+
+    report = inspect_pdf(overflow)
+
+    assert not report.ok
+    assert {"content-outside-printable-area", "no-text-layer"} <= {
+        f.code for f in report.findings
+    }
 
 
 def test_a_forbidden_value_is_masked_in_the_report(tmp_path):

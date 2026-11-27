@@ -53,6 +53,15 @@ def test_init_then_build_then_qa(tmp_path):
     assert (project / "cv_data.py").exists()
     assert (project / "assets").is_dir()
 
+    from PIL import Image
+
+    Image.new("RGB", (20, 20), "white").save(project / "assets" / "photo.jpg")
+    data_file = project / "cv_data.py"
+    data_file.write_text(
+        data_file.read_text(encoding="utf-8").replace('photo=""', 'photo="assets/photo.jpg"'),
+        encoding="utf-8",
+    )
+
     out = tmp_path / "out"
     built = run("-m", "cvkit", "build", str(project), "-o", str(out), "--no-pdf",
                 "--prefix", "Test_Person")
@@ -61,9 +70,27 @@ def test_init_then_build_then_qa(tmp_path):
     assert (out / "Test_Person_CV_Master.docx").exists()
 
     checked = run("-m", "cvkit", "qa", str(out), "--directory", str(project))
-    # The scaffold is deliberately incomplete, so warnings are expected; what matters
-    # is that the command runs, finds the files and reports something readable.
+    assert checked.returncode == 0, checked.stdout + checked.stderr
+    assert "unverified-claim" in checked.stdout
     assert "checked" in checked.stdout
+
+
+def test_qa_cli_blocks_model_errors(tmp_path):
+    project = tmp_path / "invalid"
+    assert run("-m", "cvkit", "init", str(project)).returncode == 0
+    out = tmp_path / "out"
+    assert run("-m", "cvkit", "build", str(project), "-o", str(out), "--no-pdf").returncode == 0
+
+    data_file = project / "cv_data.py"
+    data_file.write_text(
+        data_file.read_text(encoding="utf-8").replace('email="nome.cognome@example.com"', 'email=""'),
+        encoding="utf-8",
+    )
+
+    checked = run("-m", "cvkit", "qa", str(out), "--directory", str(project))
+
+    assert checked.returncode == 1
+    assert "missing-email" in checked.stdout
 
 
 def test_init_creates_person_project_layout(tmp_path):

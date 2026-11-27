@@ -281,16 +281,20 @@ def cmd_build(args) -> int:
 def cmd_qa(args) -> int:
     target = Path(args.target)
     cv = None
+    project_dir = None
     if args.directory:
         try:
-            _, cv, _, _ = load_project(args.directory)
+            project_dir, cv, _, _ = load_project(args.directory)
         except SystemExit:
             cv = None
     elif (target / DATA_FILE).exists():
         try:
-            _, cv, _, _ = load_project(target)
+            project_dir, cv, _, _ = load_project(target)
         except SystemExit:
             cv = None
+
+    if cv and project_dir:
+        resolve_assets(cv, project_dir)
 
     files = {}
     if target.is_file():
