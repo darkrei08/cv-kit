@@ -77,23 +77,30 @@ def _education_block(cv: CV) -> str:
     return f"<h2>{escape(cv.label('education'))}</h2><ul>{''.join(items)}</ul>"
 
 
-def _skills_block(cv: CV) -> str:
-    out = []
-    if cv.skills:
-        items = []
-        for group in cv.skills:
-            items.append(f"<li><span class=\"lead\">{escape(group.label)}</span>"
-                         f" – {escape(group.text)}</li>")
-        if cv.keywords:
-            items.append(f"<li><span class=\"lead\">{escape(cv.label('keywords'))}</span>"
-                         f" – {escape(cv.keywords)}</li>")
-        out.append(f"<h2>{escape(cv.label('skills'))}</h2><ul>{''.join(items)}</ul>")
-    if cv.personal_skills:
-        out.append(f"<h2>{escape(cv.label('personal_skills'))}</h2>"
-                   + _ul(cv.personal_skills))
-    if not out:
+def _technical_skills_block(cv: CV) -> str:
+    if not cv.skills:
         return ""
-    return f'<div class="keep-together">{"".join(out)}</div>'
+    items = []
+    for group in cv.skills:
+        items.append(f"<li><span class=\"lead\">{escape(group.label)}</span>"
+                     f" – {escape(group.text)}</li>")
+    if cv.keywords:
+        items.append(f"<li><span class=\"lead\">{escape(cv.label('keywords'))}</span>"
+                     f" – {escape(cv.keywords)}</li>")
+    return (f'<div class="keep-together">'
+            f"<h2>{escape(cv.label('skills'))}</h2><ul>{''.join(items)}</ul></div>")
+
+
+def _personal_skills_block(cv: CV) -> str:
+    if not cv.personal_skills:
+        return ""
+    return (f'<div class="keep-together">'
+            f"<h2>{escape(cv.label('personal_skills'))}</h2>"
+            f"{_ul(cv.personal_skills)}</div>")
+
+
+def _skills_block(cv: CV) -> str:
+    return _technical_skills_block(cv) + _personal_skills_block(cv)
 
 
 def _licences_block(cv: CV) -> str:
@@ -103,6 +110,29 @@ def _licences_block(cv: CV) -> str:
     if cv.licence_note:
         out.append(f"<p class=\"small\">{escape(cv.licence_note)}</p>")
     return "".join(out)
+
+
+def _languages_block(cv: CV) -> str:
+    if not cv.languages:
+        return ""
+    return (f"<h2>{escape(cv.label('languages'))}</h2>"
+            + _ul([(x.name, x.level) for x in cv.languages], lead=True))
+
+
+def _availability_block(cv: CV) -> str:
+    if not cv.availability:
+        return ""
+    return f"<h2>{escape(cv.label('availability'))}</h2>" + _ul(cv.availability)
+
+
+def _designed_tail(cv: CV) -> str:
+    left = _technical_skills_block(cv) + _licences_block(cv)
+    right = (_education_block(cv) + _personal_skills_block(cv)
+             + _languages_block(cv) + _availability_block(cv))
+    if not left and not right:
+        return ""
+    return (f'<div class="designed-tail"><div class="tail-column">{left}</div>'
+            f'<div class="tail-column">{right}</div></div>')
 
 
 def render_html(cv: CV, path: str | Path, *, designed: bool = False,
@@ -132,14 +162,12 @@ def render_html(cv: CV, path: str | Path, *, designed: bool = False,
         "{{CONTACT}}": f"<p class=\"contact\">{escape(contact_line)}</p>",
         "{{PROFILE}}": _profile_block(cv),
         "{{EXPERIENCE}}": _experience_block(cv),
-        "{{EDUCATION}}": _education_block(cv),
-        "{{SKILLS}}": _skills_block(cv),
-        "{{LICENCES}}": _licences_block(cv),
-        "{{LANGUAGES}}": (f"<h2>{escape(cv.label('languages'))}</h2>"
-                          + _ul([(x.name, x.level) for x in cv.languages],
-                                lead=True) if cv.languages else ""),
-        "{{AVAILABILITY}}": (f"<h2>{escape(cv.label('availability'))}</h2>"
-                             + _ul(cv.availability) if cv.availability else ""),
+        "{{EDUCATION}}": "" if designed else _education_block(cv),
+        "{{TAIL}}": _designed_tail(cv) if designed else "",
+        "{{SKILLS}}": "" if designed else _skills_block(cv),
+        "{{LICENCES}}": "" if designed else _licences_block(cv),
+        "{{LANGUAGES}}": "" if designed else _languages_block(cv),
+        "{{AVAILABILITY}}": "" if designed else _availability_block(cv),
         "{{FOOTER}}": footer,
     }.items():
         html = html.replace(token, value)

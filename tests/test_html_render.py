@@ -25,16 +25,27 @@ def test_designed_skills_are_kept_together(tmp_path):
     html = render_html(make_cv(), tmp_path / "cv.html", designed=True).read_text(
         encoding="utf-8")
 
-    wrapper = re.search(r'<div class="keep-together">(.*?)</div>', html, re.S)
-    assert wrapper is not None, "skills section has no keep-together container"
-    block = wrapper.group(1)
+    wrappers = re.findall(r'<div class="keep-together">(.*?)</div>', html, re.S)
+    assert len(wrappers) == 2, "technical and personal skills need separate keep-together containers"
+    technical, personal = wrappers
     for content in ("Competenze tecniche", "Manutenzione elettrica",
-                    "Controllo di processo", "Attrezzature e macchine",
-                    "Competenze trasversali", "Autonomia tecnica"):
-        assert content in block, f"{content} is outside the keep-together container"
+                    "Controllo di processo", "Attrezzature e macchine"):
+        assert content in technical, f"{content} is outside the technical skills container"
+    for content in ("Competenze trasversali", "Autonomia tecnica"):
+        assert content in personal, f"{content} is outside the personal skills container"
 
     css = (Path(html_render.__file__).parent / "templates" / "cv-designed.css").read_text(
         encoding="utf-8")
     rule = re.search(r"\.keep-together\s*\{([^}]*)\}", css)
     assert rule is not None, "stylesheet has no rule for the keep-together container"
     assert "page-break-inside: avoid" in rule.group(1)
+    assert "margin: 6pt 0 3pt 0" in css
+    assert "margin: 3pt 0 0 0" in css
+    assert "margin: 0 0 0.2pt 0" in css
+    assert '<div class="designed-tail">' in html
+    assert html.count('<div class="tail-column">') == 2
+    assert "display: table" in css
+    assert "display: table-cell" in css
+    tail_rule = re.search(r"\.designed-tail\s*\{([^}]*)\}", css)
+    assert tail_rule is not None
+    assert "page-break-inside: avoid" in tail_rule.group(1)
