@@ -72,6 +72,8 @@ class Suggestion:
 
     @classmethod
     def from_dict(cls, value: dict[str, str]) -> Suggestion:
+        if not isinstance(value, dict):
+            raise UpdateError("suggestion entry must be a JSON object")
         status = value.get("status", "PROPOSED").upper()
         if status not in {"PROPOSED", "ACCEPTED", "REJECTED"}:
             raise UpdateError(f"suggestion {value.get('id', '?')} has invalid status {status}")
@@ -334,7 +336,11 @@ def _read_suggestions(root: Path) -> list[Suggestion]:
         raise UpdateError(f"{path}: no suggestions file; provide documents first")
     try:
         values = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(values, list):
+            raise UpdateError(f"{path}: expected a JSON array of suggestions")
         return [Suggestion.from_dict(item) for item in values]
+    except UpdateError:
+        raise
     except (OSError, json.JSONDecodeError, TypeError) as exc:
         raise UpdateError(f"{path}: cannot read suggestions JSON: {exc}") from exc
 

@@ -9,6 +9,7 @@ from test_build import make_cv
 
 from cvkit.ingest import (
     DocumentReadError,
+    UpdateError,
     analyse_documents,
     apply_suggestions,
     read_document,
@@ -104,6 +105,15 @@ def test_accepted_suggestions_are_the_only_values_applied(tmp_path):
     assert unchanged.contact.email == ""
     assert applied == [email.id]
     assert changed.contact.email == "maria@example.com"
+
+
+def test_invalid_suggestions_json_is_reported_clearly(tmp_path):
+    research = tmp_path / "research"
+    research.mkdir()
+    (research / "suggestions.json").write_text("{}", encoding="utf-8")
+
+    with pytest.raises(UpdateError, match="expected a JSON array"):
+        update_project(make_cv(tmp_path), tmp_path, [], apply=True)
 
 
 def test_update_project_writes_layers_and_pdf(tmp_path):
