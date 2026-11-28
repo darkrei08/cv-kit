@@ -28,6 +28,8 @@ Source of truth: this document plus repository code, workflow files, and observe
 
 - L1: "Peovedi con verifica piatatforma e github actions e faibtanti commit locale per capire avanzmaneto e dimolemtaizone fatta step bybstep e poi pusha tutta sul roeo"
 
+- L3: Local Linux verification passed on the host: `uv run python -m pytest -q` (89 passed), Ruff, compileall, targeted PII scans for `src` and `docs`, `cvkit doctor`, `examples/demo/build.py --no-pdf`, and the full `examples/demo/build.py` PDF/QA pipeline. Doctor reports LibreOffice, Java, Pandoc, Tesseract, Ghostscript, WeasyPrint, Pillow, and PyMuPDF available; Word and docx2pdf are unavailable as expected on Linux. The demo produced 10 files and all quality checks passed.
+
 - L2: "## Obiettivo
 
 Verifica la piattaforma e GitHub Actions nel progetto `cv-kit`.  
