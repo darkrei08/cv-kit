@@ -19,7 +19,7 @@ from .model import CV, validate
 
 SUPPORTED_SUFFIXES = (".docx", ".md", ".pdf", ".txt")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-PHONE_RE = re.compile(r"(?<!\w)(?:\+?\d[\d\s().-]{6,}\d)(?!\w)")
+PHONE_RE = re.compile(r"(?<!\w)(?:\+?\d[\d \t().-]{6,}\d)(?!\w)")
 URL_RE = re.compile(r"https?://[^\s)>]+")
 YEAR_RE = re.compile(r"\b(?:19|20)\d{2}\b")
 

@@ -79,6 +79,32 @@ def test_update_rejects_unsupported_documents(tmp_path):
     assert "unsupported extension" in result.stderr
 
 
+def test_update_apply_uses_only_accepted_suggestions(tmp_path):
+    pytest.importorskip("weasyprint")
+    project = tmp_path / "person"
+    assert run("-m", "cvkit", "init", str(project)).returncode == 0
+    source = tmp_path / "history.txt"
+    source.write_text("maria@example.com", encoding="utf-8")
+    out = tmp_path / "out"
+    assert run("-m", "cvkit", "update", str(project), str(source), "-o", str(out)).returncode == 0
+
+    import json
+
+    suggestions_path = project / "research" / "suggestions.json"
+    suggestions = json.loads(suggestions_path.read_text(encoding="utf-8"))
+    next(item for item in suggestions if item["field"] == "contact.email")["status"] = "ACCEPTED"
+    suggestions_path.write_text(json.dumps(suggestions, ensure_ascii=False, indent=2) + "\n",
+                                encoding="utf-8")
+
+    result = run("-m", "cvkit", "update", str(project), "--apply", "-o",
+                 str(tmp_path / "applied"))
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "applied: SUG-001" in result.stdout
+    final = json.loads((project / "research" / "final-content.json").read_text())
+    assert final["cv"]["contact"]["email"] == "maria@example.com"
+
+
 def test_init_then_build_then_qa(tmp_path):
     project = tmp_path / "my-cv"
     assert run("-m", "cvkit", "init", str(project)).returncode == 0

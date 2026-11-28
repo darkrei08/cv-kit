@@ -111,9 +111,11 @@ cv = CV(
 
 Use `cvkit update` when a person supplies a work-history document, an existing CV, or
 other supporting text. The command supports `.docx`, `.pdf`, `.md`, and `.txt` files
-and stays offline:
+and stays offline. Install `cvkit[html]` for the final WeasyPrint PDF route; install
+`cvkit[qa]` when one of the supplied sources is a PDF:
 
 ```bash
+python -m pip install -e ".[qa,html]"
 cvkit update my-cv source.docx old-cv.pdf -o out
 # review my-cv/research/suggestions.json and change selected statuses to ACCEPTED
 cvkit update my-cv --apply -o out

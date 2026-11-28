@@ -44,6 +44,7 @@ Branch: feature/person-cv-init-scaffold. Delivery: one reviewable work unit per 
 - L3: T2-T4 implementation is present in `src/cvkit/ingest.py` and `cvkit update`: deterministic TXT/MD/DOCX/PDF extraction, structured suggestions with source IDs and statuses, separate final-content snapshot, existing Italian/European guide references, and HTML/WeasyPrint PDF output. Focused ingest and CLI tests pass; Ruff is clean.
 - L4: T5 added `tests/test_ingest.py`, CLI flow/error coverage, README usage, architecture boundaries, and the `update` command help. Full local Python verification and an explicit `--apply` flow pass; no existing `cv_data.py` is modified by the update command.
 - L5: Work was split into reviewable slices: core extraction/artifacts/tests in `5d20a80` (534 authored lines), then CLI/docs/tests in `04778fd` (152 authored lines). The feature document is carried by the CLI/docs slice.
+- L6: Independent verification found a real phone extraction defect: `\\s` crossed line boundaries into following year ranges. Commit `pending` changes the regex to horizontal whitespace, adds a regression test, documents the WeasyPrint/PyMuPDF prerequisites, and adds CLI `--apply` coverage.
 
 ## Design decisions
 
@@ -51,4 +52,5 @@ Branch: feature/person-cv-init-scaffold. Delivery: one reviewable work unit per 
 - Extraction is deterministic and offline; it records verbatim text and metadata, never claims inferred facts as facts, and never calls a network service during build.
 - Suggestions are structured proposals with source IDs and `PROPOSED` status. The command never edits `cv_data.py`; a human promotes accepted content.
 - Existing `guide.py` is the runtime source for Italian/European channel, print, and checklist guidance. The existing build/export path produces the final PDF when an available backend exists.
-- PDF input requires the existing `pymupdf` quality extra; missing optional capability is reported clearly rather than silently treated as an empty document.
+- The final PDF is rendered through the existing HTML/WeasyPrint route, not the Word/LibreOffice `export_pdf` backends; `cvkit[html]` is required for this command's PDF output.
+- PDF input requires the existing `cvkit[qa]` PyMuPDF extra; missing optional capability is reported clearly rather than silently treated as an empty document.

@@ -69,6 +69,14 @@ def test_unsupported_or_empty_documents_fail_clearly(tmp_path):
         read_document(empty)
 
 
+def test_phone_signal_does_not_consume_a_following_year_range(tmp_path):
+    document = read_document(
+        _write(tmp_path / "source.txt", "+39 340 111 2233\n2019-2024\n")
+    )
+
+    assert document.signals["phones"] == ["+39 340 111 2233"]
+
+
 def test_analysis_proposes_exact_contact_data_without_mutating_cv(tmp_path):
     cv = make_cv(tmp_path)
     cv.contact.email = ""
