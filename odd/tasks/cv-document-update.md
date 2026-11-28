@@ -35,7 +35,7 @@ Branch: feature/person-cv-init-scaffold. Delivery: one reviewable work unit per 
 - T3 [parent, done] Persist extracted evidence and suggestions separately with provenance and no automatic writes to `cv_data.py`. Specs: S2. Commit: 5d20a80.
 - T4 [parent, done] Wire the existing Italian/European guidance and final PDF build into the user-facing flow. Specs: S2, S3. Commit: 04778fd.
 - T5 [parent, done] Add public-interface tests and documentation while preserving existing commands. Specs: S2-S4. Commit: 04778fd.
-- T6 [parent, in_progress] Run focused/full verification, independent review if required, and record limits. Specs: S3-S4. Commit: 3ef9808 (verification correction).
+- T6 [parent, done] Run focused/full verification, independent review if required, and record limits. Specs: S3-S4. Commits: 3ef9808, 7311b49.
 
 ## Log
 
@@ -45,8 +45,9 @@ Branch: feature/person-cv-init-scaffold. Delivery: one reviewable work unit per 
 - L4: T5 added `tests/test_ingest.py`, CLI flow/error coverage, README usage, architecture boundaries, and the `update` command help. Full local Python verification and an explicit `--apply` flow pass; no existing `cv_data.py` is modified by the update command.
 - L5: Work was split into reviewable slices: core extraction/artifacts/tests in `5d20a80` (534 authored lines), then CLI/docs/tests in `04778fd` (152 authored lines). The feature document is carried by the CLI/docs slice.
 - L6: Independent verification found a real phone extraction defect: `\\s` crossed line boundaries into following year ranges. Commit `3ef9808` changes the regex to horizontal whitespace, adds a regression test, documents the WeasyPrint/PyMuPDF prerequisites, and adds CLI `--apply` coverage.
-- L7: After the correction, the local suite passes with 78 tests, Ruff and compileall pass, and Debian 13 / Fedora 42 containers previously passed package installation, the full suite, demo build, and `cvkit update`. Windows-native verification remains unavailable from this Linux Docker host.
-- L8: Final review also identified malformed hand-edited suggestion JSON as an error path; `3ef9808` now reports non-array JSON clearly, and the added regression test covers it.
+- L7: After the correction, the local suite passes with 79 tests, Ruff and compileall pass, and Debian 13 / Fedora 42 containers previously passed package installation, the full suite, demo build, and `cvkit update`. Windows-native verification remains unavailable from this Linux Docker host.
+- L8: Final review also identified malformed hand-edited suggestion JSON as an error path; `7311b49` now reports non-array JSON clearly, and the added regression test covers it.
+- L9: Final verification passed with 79 tests, Ruff, compileall, `uv lock --check`, and `git diff --check`. Independent review passes S1-S4. Windows-native execution remains unavailable; Linux container evidence was recorded before the final small validation-only correction.
 
 ## Design decisions
 
