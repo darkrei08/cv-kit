@@ -1,0 +1,82 @@
+[
+  {
+    "id": "SUG-001",
+    "field": "contact.email",
+    "proposed_value": "persona.demo@example.invalid",
+    "rationale": "Exact e-mail found in the supplied document. Accept only after checking ownership; additional addresses require manual selection.",
+    "source_id": "cv-source",
+    "status": "ACCEPTED"
+  },
+  {
+    "id": "SUG-002",
+    "field": "experience.review",
+    "proposed_value": "",
+    "rationale": "The source contains year-like values (2013, 2025, 2005, 2001, 1998, 2019). Map each date to an employer and role only after checking the source context.",
+    "source_id": "cv-source",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "SUG-003",
+    "field": "experience.review",
+    "proposed_value": "",
+    "rationale": "The source contains year-like values (2025). Map each date to an employer and role only after checking the source context.",
+    "source_id": "payslip-demo",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "SUG-004",
+    "field": "experience.review",
+    "proposed_value": "",
+    "rationale": "The source contains year-like values (2025, 2001, 2005, 2013). Map each date to an employer and role only after checking the source context.",
+    "source_id": "c2-storico-demo",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "SUG-005",
+    "field": "experience.review",
+    "proposed_value": "",
+    "rationale": "The source contains year-like values (2001, 2002, 2005, 2006, 2012, 2013, 2024, 2025). Map each date to an employer and role only after checking the source context.",
+    "source_id": "contributi-demo",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "SUG-006",
+    "field": "experience.review",
+    "proposed_value": "",
+    "rationale": "The source contains year-like values (2025). Map each date to an employer and role only after checking the source context.",
+    "source_id": "ocr-payslip-demo",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "SUG-007",
+    "field": "guidance.portal",
+    "proposed_value": "",
+    "rationale": "Il .docx è letto meglio del PDF dai sistemi di selezione; il PDF resta accettato. Nessuna tabella, nessuna icona, nessuna foto.",
+    "source_id": "guidance:ats-constraints",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "SUG-008",
+    "field": "guidance.print",
+    "proposed_value": "",
+    "rationale": "Prova in scala di grigi prima di stampare: nessun testo deve sbiadire.",
+    "source_id": "guidance:typography-and-print",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "SUG-009",
+    "field": "guidance.checklist",
+    "proposed_value": "",
+    "rationale": "Il PDF ha un vero livello di testo: prova a copiare una riga, se non si copia il curriculum è un'immagine.",
+    "source_id": "guidance:cv-standards-italy-2026",
+    "status": "PROPOSED"
+  },
+  {
+    "id": "SUG-010",
+    "field": "guidance.europe",
+    "proposed_value": "",
+    "rationale": "Check the destination country and EURES/Europass structured-profile rules; do not treat one European convention as universal.",
+    "source_id": "guidance:cv-standards-europe-2026",
+    "status": "PROPOSED"
+  }
+]

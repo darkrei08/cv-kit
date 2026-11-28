@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Giulia Bianchi — updated CV</title>
+<style>
+/* cv-kit — designed stylesheet, for paper.
+ *
+ * The document a person reads: a serif for headings, one accent colour, rules
+ * instead of boxes. Values mirror cvkit.theme.DESIGNED / DESIGNED_TYPE.
+ *
+ * Verify changes by printing in greyscale: the navy headings become dark grey
+ * (still legible), the teal accent becomes mid grey (still distinct), and no
+ * information depends on the colour itself.
+ */
+
+@page {
+  size: A4;
+  margin: 15mm 17mm 15mm 17mm;
+}
+
+html {
+  font-family: Calibri, "Segoe UI", Arial, sans-serif;
+  font-size: 9.2pt;
+  line-height: 1.08;
+  color: #1F2933;
+}
+
+body { margin: 0; }
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19pt;
+  font-weight: bold;
+  color: #14395F;
+  margin: 0 0 1pt 0;
+  line-height: 1.0;
+}
+
+.cv-head {
+  border-bottom: 1.6pt solid #14395F;
+  padding-bottom: 5pt;
+  margin-bottom: 10pt;
+}
+
+.headline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11pt;
+  font-weight: bold;
+  color: #1F2933;
+  margin: 0;
+}
+
+.subheadline {
+  font-size: 9.5pt;
+  font-style: italic;
+  color: #5B6770;
+  margin: 0 0 3pt 0;
+}
+
+.contact {
+  font-size: 9.5pt;
+  color: #5B6770;
+  margin: 0;
+}
+
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10.5pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.3pt;
+  color: #14395F;
+  border-bottom: 0.6pt solid #0F6E6E;
+  margin: 6pt 0 3pt 0;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10pt;
+  font-weight: bold;
+  color: #14395F;
+  margin: 3pt 0 0 0;
+  page-break-after: avoid;
+}
+
+.role {
+  font-size: 10pt;
+  font-weight: bold;
+  color: #0F6E6E;
+  margin: 0;
+}
+
+.role .sector {
+  font-weight: normal;
+  color: #5B6770;
+}
+
+.meta {
+  font-size: 8.5pt;
+  font-style: italic;
+  color: #5B6770;
+  margin: 0 0 2pt 0;
+}
+
+p { margin: 0 0 2pt 0; text-align: left; }
+
+ul {
+  margin: 0 0 2pt 0;
+  padding-left: 5mm;
+  list-style-type: disc;
+}
+
+li { margin: 0 0 0.2pt 0; page-break-inside: avoid; }
+
+li::marker { color: #0F6E6E; }
+li .lead { font-weight: bold; color: #14395F; }
+
+.job { page-break-inside: avoid; }
+
+.keep-together { page-break-inside: avoid; }
+
+.designed-tail {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  page-break-inside: avoid;
+}
+
+.tail-column {
+  display: table-cell;
+  width: 50%;
+  vertical-align: top;
+}
+
+.tail-column + .tail-column { padding-left: 4mm; }
+
+.small { font-size: 8.5pt; color: #5B6770; }
+
+.profile {
+  background: #EEF3F7;
+  padding: 5pt 6pt;
+  margin-bottom: 4pt;
+}
+
+.notice {
+  border-top: 0.6pt solid #C7D3DE;
+  padding-top: 4pt;
+  margin-top: 6pt;
+}
+
+.facts {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 4pt;
+}
+
+.facts th {
+  text-align: left;
+  font-size: 9.2pt;
+  font-weight: bold;
+  color: #14395F;
+  width: 34mm;
+  vertical-align: top;
+  padding: 0 3mm 1pt 0;
+}
+
+.facts td {
+  font-size: 9.5pt;
+  vertical-align: top;
+  padding: 0 6mm 1pt 0;
+}
+
+</style>
+</head>
+<body>
+<header class="cv-head">
+  <h1>Giulia Bianchi</h1>
+  <p class="headline">Tecnica di manutenzione elettrica</p><p class="subheadline">Quadri di automazione · Ricerca guasti · Conduzione impianti</p>
+  <p class="contact">Via Esempio 1 – 40100 Bologna (BO), Italia · +39 000 000 0000 · giulia.bianchi@example.com</p>
+</header>
+
+<h2>Dati personali</h2><table class="facts"><tbody><tr><th>Data e luogo di nascita</th><td>01/01/1975 – Bologna (BO)</td><th>Stato civile</th><td>Coniugata, due figli</td></tr><tr><th>Codice fiscale</th><td>XXXXXX00X00X000X</td><th></th><td></td></tr></tbody></table>
+
+<h2>Profilo professionale</h2><div class="profile"><p>Tecnica di manutenzione elettrica con esperienza continuativa dal 2001 su quadri di automazione e impianti di processo. Dodici anni consecutivi nella stessa azienda manifatturiera, con passaggio da manutentrice a responsabile di linea. Abituata a turni, a interventi in fermo impianto e alla gestione autonoma dei guasti su PLC e inverter. Disponibile a trasferte.</p></div>
+
+<h2>Esperienza professionale</h2><div class="job"><h3>Industrie Esempio S.p.A. &nbsp;<span class="meta">03/2013 – 06/2025</span></h3><p class="role">Manutentrice elettrica e responsabile di linea <span class="sector">· Manifattura – imballaggi</span></p><p class="meta">Bologna (BO) · Manifattura – imballaggi · Tempo indeterminato, full time. Cessato per riduzione del personale.</p><ul><li>Manutenzione preventiva e correttiva su quadri di automazione, inverter e motori.</li><li>Ricerca guasti su impianti controllati da PLC e riduzione dei fermi macchina.</li><li>Coordinamento di due tecnici sulla linea di confezionamento.</li></ul></div><div class="job"><h3>Impianti Esempio S.r.l. &nbsp;<span class="meta">09/2005 – 02/2013</span></h3><p class="role">Elettricista installatrice <span class="sector">· Installazione e manutenzione impianti</span></p><p class="meta">Modena (MO) · Installazione e manutenzione impianti · Tempo determinato, full time, contratti rinnovati più volte.</p><ul><li>Installazione e collaudo di quadri elettrici presso clienti industriali.</li><li>Lettura di schemi elettrici e posa di canalizzazioni e cablaggi.</li></ul></div><div class="job"><h3>Prime esperienze – Bologna e provincia &nbsp;<span class="meta">01/2001 – 08/2005</span></h3><p class="role">Apprendista elettricista e aiuto installatore <span class="sector">· Elettrotecnica e installazione</span></p><p class="meta">Bologna (BO) · Elettrotecnica e installazione · Tempo determinato e apprendistato.</p><ul><li>Aiuto installatore su impianti civili e industriali.</li><li>Preparazione di quadri, cablaggi e collaudi con il responsabile.</li></ul></div>
+
+
+
+<div class="designed-tail"><div class="tail-column"><div class="keep-together"><h2>Competenze tecniche</h2><ul><li><span class="lead">Manutenzione elettrica</span> – Quadri di automazione, inverter, motori, ricerca guasti, lettura di schemi elettrici, strumenti di misura.</li><li><span class="lead">Controllo di processo</span> – Programmazione di base di PLC, supervisione di linea, gestione allarmi e registri di manutenzione.</li><li><span class="lead">Sicurezza e organizzazione</span> – Procedure di isolamento, permessi di lavoro, sicurezza in fermo impianto, coordinamento di piccole squadre.</li><li><span class="lead">Attrezzature e macchine</span> – quadri di automazione, inverter, PLC, motori elettrici, ricerca guasti, schemi elettrici, strumenti di misura, manutenzione preventiva, isolamento e permessi di lavoro, coordinamento squadre</li></ul></div><h2>Patenti e abilitazioni</h2><ul><li>Patente di guida B.</li><li>Abilitazione PES/PAV per lavori elettrici.</li><li>Attestati di primo soccorso e antincendio (2019).</li></ul><p class="small">Gli attestati vanno verificati con l&#x27;ente che li ha rilasciati prima di dichiararne la validità.</p></div><div class="tail-column"><h2>Istruzione e formazione</h2><ul><li>2019 – Aggiornamento per addetti al primo soccorso aziendale. Ente accreditato – attestato conseguito</li><li>2019 – Formazione per addetti alla prevenzione incendi. Ente accreditato – attestato conseguito</li><li>1998 – Diploma di istituto tecnico industriale, indirizzo elettrotecnico. ITIS – Bologna</li></ul><div class="keep-together"><h2>Competenze trasversali</h2><ul><li>Autonomia tecnica: interviene su un guasto e documenta l&#x27;intervento.</li><li>Continuità: dodici anni consecutivi nella stessa azienda.</li><li>Collaborazione con produzione e manutenzione meccanica su turni.</li></ul></div><h2>Lingue</h2><ul><li><span class="lead">Italiano</span> – Madrelingua</li><li><span class="lead">Inglese</span> – Livello B1 – lettura di manuali tecnici</li></ul><h2>Disponibilità</h2><ul><li>Disponibile full-time, su turni, anche notturni e nei fine settimana.</li><li>Disponibile a trasferte e a interventi programmati in fermo impianto.</li></ul></div></div>
+
+
+
+
+
+
+
+
+
+<p class="small notice">Autorizzo il trattamento dei miei dati personali ai sensi del Regolamento (UE) 2016/679 (GDPR) e del D.Lgs. 196/2003.</p>
+</body>
+</html>

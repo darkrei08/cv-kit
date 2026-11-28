@@ -1,0 +1,4 @@
+ERROR: not found: /root/git/personale/cv-kit/tests/test_cli.py::test_update_analyses_sources_and_creates_pdf_without_editing_source
+(no match in any of [<Module test_cli.py>])
+
+

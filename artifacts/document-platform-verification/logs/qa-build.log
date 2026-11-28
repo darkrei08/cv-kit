@@ -1,0 +1,20 @@
+(model)
+  INFO personal-data-present: the model declares personal data; it is rendered only by the designed and appendix variants, never by a portal variant
+  WARN unverified-claim [verification_notes[0]]: a verification note remains unresolved
+  WARN unverified-claim [verification_notes[1]]: a verification note remains unresolved
+Bianchi_Giulia_CV_APPENDIX.pdf  (1 pages, 303 words)
+  all checks passed
+Bianchi_Giulia_CV_ATS.pdf  (1 pages, 473 words)
+  FAIL page-count: 1 pages, expected 2
+Bianchi_Giulia_CV_DESIGNED.pdf  (2 pages, 491 words)
+  all checks passed
+Bianchi_Giulia_CV_Fascicolo.pdf  (9 pages, 1630 words)
+  all checks passed
+Bianchi_Giulia_CV_LETTERS.pdf  (3 pages, 201 words)
+  all checks passed
+Bianchi_Giulia_CV_MOTIVATION.pdf  (1 pages, 163 words)
+  all checks passed
+Bianchi_Giulia_CV_Master.docx
+  all checks passed
+
+8 file(s) checked, 1 with failures

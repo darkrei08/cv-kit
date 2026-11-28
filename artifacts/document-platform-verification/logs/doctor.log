@@ -1,0 +1,20 @@
+cv-kit environment
+
+  no   word
+  no   docx2pdf
+  yes  libreoffice
+  yes  java
+  yes  pandoc
+  yes  tesseract
+  yes  ghostscript
+  yes  weasyprint
+  yes  python-docx
+  yes  pillow
+  yes  pymupdf (quality checks)
+  yes  weasyprint (HTML variant)
+
+  LibreOffice: /usr/bin/soffice
+  Java:        /usr/bin/java
+  pandoc:      /usr/bin/pandoc
+  Tesseract:   /usr/bin/tesseract
+  Ghostscript: /usr/bin/gs

@@ -1,0 +1,8 @@
+(model)
+  INFO personal-data-present: the model declares personal data; it is rendered only by the designed and appendix variants, never by a portal variant
+  WARN unverified-claim [verification_notes[0]]: a verification note remains unresolved
+  WARN unverified-claim [verification_notes[1]]: a verification note remains unresolved
+giulia-bianchi_CV_UPDATED.pdf  (1 pages, 522 words)
+  all checks passed
+
+2 file(s) checked, 0 with failures
