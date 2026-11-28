@@ -286,7 +286,8 @@ python examples/demo/build.py
 ```
 
 CI runs the test and demo checks on supported Python versions across Ubuntu, macOS,
-and Windows, plus a LibreOffice PDF job. See [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+and Windows, plus the LibreOffice PDF matrix and a Linux external-engines job. See
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ## Further reading
 

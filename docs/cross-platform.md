@@ -206,14 +206,18 @@ accept the substitution — the quality checks will tell you if the page count c
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs two jobs:
+`.github/workflows/ci.yml` runs three jobs:
 
 - **test**: unit tests and a document-only build on Ubuntu, macOS and Windows across
-  Python 3.10 to 3.13. No office suite, so it is fast and always runs.
+  Python 3.10 to 3.13. No office suite, so it is fast and always runs. HTML-dependent
+  tests skip when the runner lacks WeasyPrint's native Pango/GObject libraries.
 - **office**: installs LibreOffice on all three systems and runs the full pipeline,
   including the page-count checks, then uploads the produced files as artifacts. This
-  is the job that proves the cross-platform claim.
+  is the job that proves the cross-platform DOCX/PDF claim.
+- **engines**: installs Pandoc, LibreOffice, Java, Tesseract, Ghostscript, and the
+  Python QA/HTML extras on Ubuntu, then runs the engine-backed tests and full demo.
 
 Word cannot be installed on a hosted runner, so the Word backend is exercised only on
 a developer machine. The LibreOffice backend is the portable one and is what CI
-verifies on every system.
+verifies on every system. The external engine job covers the Linux-only system-engine
+integration path.
