@@ -108,6 +108,20 @@ def test_read_rtf_document_uses_an_external_engine(tmp_path):
     assert "extraction via" in document.extraction
 
 
+def test_ocr_records_the_languages_selected_by_tesseract(tmp_path, monkeypatch):
+    from cvkit import ingest
+
+    path = tmp_path / "scan.png"
+    path.write_bytes(b"synthetic image")
+    monkeypatch.setattr(ingest, "find_tesseract", lambda: "tesseract")
+    monkeypatch.setattr(ingest, "_tesseract_language", lambda *_: "eng")
+    monkeypatch.setattr(ingest, "_ocr_image", lambda *args, **kwargs: "MARIA ROSSI")
+
+    document = read_document(path)
+
+    assert document.extraction == "OCR via Tesseract (eng); verify every extracted fact"
+
+
 def test_read_image_document_uses_tesseract(tmp_path):
     from PIL import Image, ImageDraw, ImageFont
 

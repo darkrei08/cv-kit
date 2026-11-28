@@ -22,6 +22,8 @@ Source of truth: this document plus the repository code; generated engine binari
 
 ## Log
 
+- L4: Independent verifier found three issues: the CI editable install lacked the leading dot, HTML normalization wrote an output before checking Ghostscript, and OCR provenance hardcoded `ita+eng`. Fixed in the follow-up slice, with 89 tests, Ruff, compileall, CI YAML parsing, and changed-file diff checks passing.
+
 - L3: Work-unit boundary: `c97058d` contains the source integration and tests (398 authored changed lines); the documentation/CI/task-record slice follows separately. The repository's cumulative feature branch is larger because it includes earlier authorized work units.
 
 - L2: Verified on the local Linux host: `uv run python -m pytest -q` passes (87 tests); the representative engine script passes Pandoc, LibreOffice, Java, Tesseract image OCR, Tesseract scanned-PDF OCR, WeasyPrint, and Ghostscript; `cvkit build examples/demo -o <temp> --normalize-pdf` and `cvkit update <temp-project> <rtf> -o <temp-out> --normalize-pdf` both complete successfully. Mermaid is unavailable and remains an existing optional skip.

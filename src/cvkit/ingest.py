@@ -236,7 +236,7 @@ def _pdf_text(path: Path) -> str:
         raise DocumentReadError(f"{path}: cannot read PDF: {exc}") from exc
 
 
-def _ocr_pdf(path: Path) -> str:
+def _ocr_pdf(path: Path) -> tuple[str, str]:
     tesseract = find_tesseract()
     if not tesseract:
         raise DocumentReadError(
@@ -259,7 +259,7 @@ def _ocr_pdf(path: Path) -> str:
                     image = Path(temporary) / f"page-{index + 1}.png"
                     page.get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False).save(str(image))
                     texts.append(_ocr_image(image, tesseract=tesseract, language=language))
-                return "\n".join(texts)
+                return "\n".join(texts), language
         finally:
             document.close()
     except DocumentReadError:
@@ -293,12 +293,14 @@ def read_document(path: str | Path, *, source_id: str | None = None) -> Extracte
         text = _pdf_text(path)
         media_type = "application/pdf"
         if not text.strip():
-            text = _ocr_pdf(path)
-            extraction = "OCR via Tesseract (ita+eng); verify every extracted fact"
+            text, language = _ocr_pdf(path)
+            extraction = f"OCR via Tesseract ({language}); verify every extracted fact"
     elif suffix in {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".webp"}:
-        text = _ocr_image(path)
+        tesseract = find_tesseract()
+        language = _tesseract_language(tesseract, path) if tesseract else None
+        text = _ocr_image(path, tesseract=tesseract, language=language)
         media_type = "image/*"
-        extraction = "OCR via Tesseract (ita+eng); verify every extracted fact"
+        extraction = f"OCR via Tesseract ({language}); verify every extracted fact"
     else:
         text = _external_text(path)
         media_type = {

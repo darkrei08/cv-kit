@@ -202,6 +202,13 @@ def html_to_pdf(html_path: str | Path, pdf_path: str | Path | None = None,
     """Convert an HTML file to PDF with WeasyPrint."""
     html_path = Path(html_path)
     pdf_path = Path(pdf_path) if pdf_path else html_path.with_suffix(".pdf")
+    if normalize:
+        from .exporters import find_ghostscript
+
+        if not find_ghostscript():
+            raise RuntimeError(
+                "Ghostscript is not installed; install ghostscript before using PDF normalization"
+            )
     try:
         from weasyprint import HTML
     except Exception as exc:  # pragma: no cover - depends on the machine

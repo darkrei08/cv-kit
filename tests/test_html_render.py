@@ -4,8 +4,10 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+import pytest
+
 from cvkit import html_render
-from cvkit.html_render import render_html
+from cvkit.html_render import html_to_pdf, render_html
 from cvkit.model import CV, Contact, SkillGroup
 
 
@@ -19,6 +21,18 @@ def make_cv() -> CV:
         personal_skills=["Autonomia tecnica.", "Collaborazione."],
         keywords="quadri, inverter, plc",
     )
+
+
+def test_html_normalization_checks_ghostscript_before_writing(tmp_path, monkeypatch):
+    html = tmp_path / "cv.html"
+    html.write_text("<h1>CV</h1>", encoding="utf-8")
+    output = tmp_path / "cv.pdf"
+    monkeypatch.setattr("cvkit.exporters.find_ghostscript", lambda: None)
+
+    with pytest.raises(RuntimeError, match="Ghostscript is not installed"):
+        html_to_pdf(html, output, normalize=True)
+
+    assert not output.exists()
 
 
 def test_designed_skills_are_kept_together(tmp_path):
