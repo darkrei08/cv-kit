@@ -26,9 +26,9 @@ theme.py             variants.py             model.py
               |
       +-------+--------+
       v                v
-  document.docx     exporters.py  ----->  .pdf   (Word, docx2pdf or LibreOffice)
+  document.docx     exporters.py  ----->  .pdf   (Word, docx2pdf or LibreOffice; optional Ghostscript)
       |                                  .txt   (pandoc, or a built-in extractor)
-      v                                  .html  (WeasyPrint)
+      v                                  .html  (WeasyPrint; optional Ghostscript)
    qa.py  (page count, text layer, forbidden fields, printable area)
 ```
 
@@ -41,9 +41,9 @@ theme.py             variants.py             model.py
 | `docx_kit.py` | python-docx and raw OOXML | a CV |
 | `variants.py` | a `CV` object and a preset | a specific person |
 | `builder.py` | assembly and file naming | page-level layout details |
-| `exporters.py` | converting files, and which tool exists where | a CV |
+| `exporters.py` | converting files, normalization, and which tool exists where | a CV |
 | `qa.py` | measuring files and questioning claims | how a document was produced |
-| `ingest.py` | offline source extraction, suggestions, provenance and update snapshots | network services or automatic source edits |
+| `ingest.py` | offline source extraction, Pandoc/LibreOffice conversion, Tesseract OCR, suggestions, provenance and update snapshots | network services or automatic source edits |
 | `diagrams.py`, `html_render.py` | one alternative rendering each | the others |
 | `guide.py` | the channel and print advice given to a candidate | the candidate's data |
 
@@ -108,6 +108,7 @@ it forbidden in the portal variants. A hand-maintained deny-list would rot.
 | add a colour scheme | a `Palette`, `PageSpec`, `TypeScale` and an entry in `PRESETS` in `theme.py` |
 | add a language | section labels in `LABELS`, plus a translated `CV` passed as `translations` |
 | add an export format | a function in `exporters.py` and an entry in the plan |
+| add an external conversion engine | detection in `exporters.py`, one explicit consumer, a missing-engine error, and a representative test |
 | add a source-driven update | `ingest.py` plus the `update` CLI command; keep extracted evidence, suggestions and final content separate |
 | change a rule | a check in `model.validate` or `qa.py`; the knowledge documents explain why it exists |
 

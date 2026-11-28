@@ -39,6 +39,19 @@ The extras are:
 | `pdf` | `docx2pdf` on Windows and macOS for Word-backed PDF export |
 | `all` | `qa`, `html`, and platform-supported `pdf` capabilities |
 
+System engines are optional and are detected by `cvkit doctor`:
+
+```bash
+# Debian/Ubuntu
+sudo apt install pandoc libreoffice-writer default-jre-headless \
+  tesseract-ocr tesseract-ocr-ita ghostscript
+```
+
+- Pandoc and LibreOffice expand source-document extraction.
+- Tesseract reads scanned PDFs and image documents with Italian and English language data.
+- WeasyPrint is installed by `cvkit[html]`.
+- Ghostscript is used only when `--normalize-pdf` is requested.
+
 ### 2. Create a project
 
 ```bash
@@ -103,6 +116,7 @@ Run `cvkit --help` or `cvkit <command> --help` for the current options.
 --text                               also write plain-text files for DOCX parts
 --backend {auto,word,docx2pdf,libreoffice}
 --prefix STEM                        override the output filename stem
+--normalize-pdf                       rewrite produced PDFs with Ghostscript
 ```
 
 With the default `auto` backend, PDF export uses the first available capability in
@@ -137,7 +151,8 @@ and fascicolo documents in addition to the public variants.
 ### `html` and `diagram`
 
 `cvkit html` writes the HTML templates and, unless `--no-pdf` is used, converts them
-to PDF with WeasyPrint. Use `--designed` for the designed layout.
+to PDF with WeasyPrint. Use `--designed` for the designed layout. Add
+`--normalize-pdf` to pass the PDF through Ghostscript.
 
 `cvkit diagram` needs Mermaid CLI (`mmdc`) and writes `timeline.png` by default. Use
 `--title` to change the diagram heading and `--name` to change the filename.
@@ -180,7 +195,11 @@ Run the proposal phase:
 cvkit update my-cv old-cv.pdf work-history.docx -o out
 ```
 
-Supported sources are `.docx`, `.pdf`, `.md`, and `.txt`. The command writes:
+Supported sources are `.docx`, `.docm`, `.doc`, `.odt`, `.rtf`, `.html`, `.htm`,
+`.pdf`, `.md`, `.txt`, and image files (`.png`, `.jpg`, `.jpeg`, `.tif`, `.tiff`,
+`.bmp`, `.webp`). Pandoc handles text and markup formats; LibreOffice handles legacy
+Office formats; scanned PDFs and images use Tesseract OCR. Add `--normalize-pdf` to
+rewrite the updated PDF with Ghostscript. The command writes:
 
 ```text
 my-cv/research/
@@ -217,9 +236,9 @@ src/cvkit/
 ├── model.py        # CV data classes and content validation
 ├── variants.py     # ATS, designed, motivation, letters, appendix, notes parts
 ├── builder.py      # DOCX assembly and complete build plan
-├── exporters.py    # PDF and plain-text export backends
+├── exporters.py    # PDF, text, normalization, and engine discovery
 ├── html_render.py  # HTML templates and WeasyPrint PDF conversion
-├── ingest.py       # source-document extraction and reviewed updates
+├── ingest.py       # source extraction, external converters, OCR, and reviewed updates
 ├── qa.py           # generated-file QA gates and warnings
 ├── guide.py        # Italian/European channel and print guidance
 ├── theme.py        # typography, colors, and layout tokens

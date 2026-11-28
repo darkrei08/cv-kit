@@ -98,11 +98,50 @@ Pandoc is optional: without it, `cvkit` falls back to a built-in extractor that 
 paragraphs and table cells with `python-docx`. The output is slightly plainer and
 still correct.
 
+### Source conversion and OCR
+
+`cvkit update` accepts DOCX, DOCM, legacy DOC, ODT, RTF, HTML, Markdown, text, PDF,
+and common image files. Pandoc handles markup and RTF/ODT sources when available;
+LibreOffice handles legacy Office files and is the fallback for ODT. Install both on
+Debian/Ubuntu with:
+
+```bash
+sudo apt install pandoc libreoffice-writer default-jre-headless
+```
+
+Scanned PDFs and image sources are rasterized with PyMuPDF and read by Tesseract.
+Install the executable and the Italian language data when processing Italian CVs:
+
+```bash
+sudo apt install tesseract-ocr tesseract-ocr-ita
+```
+
+The extracted artifact records that OCR was used. OCR output is evidence for review,
+not an automatically verified CV fact.
+
+### PDF normalization
+
+Ghostscript is optional. It is not inserted into the default PDF route because it can
+rewrite metadata and pagination. Use it explicitly after a successful export:
+
+```bash
+sudo apt install ghostscript
+cvkit build my-cv -o out --normalize-pdf
+cvkit html my-cv -o out --normalize-pdf
+cvkit update my-cv source.pdf -o out --normalize-pdf
+```
+
+`cvkit doctor` reports Java, Pandoc, LibreOffice, Tesseract, Ghostscript, and
+WeasyPrint separately. Java is advisory: LibreOffice Writer conversions do not always
+need it, while some LibreOffice filters do.
+
 ### The HTML variant
 
 ```bash
 python -m pip install -e ".[html]"
 ```
+
+Use `--normalize-pdf` on `cvkit html` when a Ghostscript-normalized PDF is required.
 
 WeasyPrint needs system libraries on Linux:
 
