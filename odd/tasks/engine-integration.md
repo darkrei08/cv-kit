@@ -15,12 +15,14 @@ Source of truth: this document plus the repository code; generated engine binari
 
 ## Tasks
 
-- T1 (S1-S3): Record system/Python dependencies and install only verified local packages. Route: apt/uv/CI/docs. Commits: `c97058d`, `f2bac05`.
-- T2 (S4-S6): Extend engine discovery and doctor reporting through the existing executable/import abstraction. Commit: `c97058d`.
-- T3 (S4-S6): Integrate external document extraction, OCR fallback, and optional PDF normalization without changing default routes. Commit: `c97058d`.
-- T4 (S4-S8): Add representative tests, update docs/CI, run platform-appropriate checks, and record limitations. Commit: `c97058d`, `f2bac05`.
+- T1 (S1-S3): Record system/Python dependencies and install only verified local packages. Route: apt/uv/CI/docs. Commits: `c97058d`, `f2bac05`, `2d1f103`.
+- T2 (S4-S6): Extend engine discovery and doctor reporting through the existing executable/import abstraction. Commits: `c97058d`, `2d1f103`.
+- T3 (S4-S6): Integrate external document extraction, OCR fallback, and optional PDF normalization without changing default routes. Commits: `c97058d`, `2d1f103`.
+- T4 (S4-S8): Add representative tests, update docs/CI, run platform-appropriate checks, and record limitations. Commits: `c97058d`, `f2bac05`, `2d1f103`.
 
 ## Log
+
+- L5: Follow-up independent verifier passed the fixes at `2d1f103`: 89 tests, Ruff, compileall, CI YAML/install-line parsing, real engine smoke checks, and clean engine-slice diff checks. Remaining evidence gaps are hosted GitHub Actions and native Windows/macOS execution; the branch-wide diff check still finds the pre-existing whitespace at `odd/tasks/qa-gates-generateable.md:32`.
 
 - L4: Independent verifier found three issues: the CI editable install lacked the leading dot, HTML normalization wrote an output before checking Ghostscript, and OCR provenance hardcoded `ita+eng`. Fixed in the follow-up slice, with 89 tests, Ruff, compileall, CI YAML parsing, and changed-file diff checks passing.
 
