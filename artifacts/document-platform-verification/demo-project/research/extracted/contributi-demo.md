@@ -25,7 +25,7 @@ Periodo | Tipo contribuzione | Giorni/Settimane/Mesi | Retribuzione o reddito | 
 01/2001-12/2001 | Obbligatoria | 52 settimane | 14.800,00 | Laboratorio Demo | regolare
 01/2002-12/2005 | Obbligatoria | 208 settimane | 66.500,00 | Laboratorio Demo | regolare
 01/2006-12/2012 | Obbligatoria | 364 settimane | 152.000,00 | Impianti Demo S.n.c. | regolare
-01/2013-12/2024 | Obbligatoria | 624 settimane | 318.000,00 | Azienda Demo Manifattura S.r.l. | 
+01/2013-12/2024 | Obbligatoria | 624 settimane | 318.000,00 | Azienda Demo Manifattura S.r.l. |
 01/2025-06/2025 | Obbligatoria | 26 settimane | 16.200,00 | Azienda Demo Manifattura S.r.l. | pe
 TOTALI DEL FIXTURE
 Anni coperti: 2001-2025

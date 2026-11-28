@@ -44,7 +44,7 @@ Verifica localmente il flusso PDF, OCR e raccolta dati per creare un curriculum 
 
 ## Contesto
 
-Lavora nella directory `cv-kit`.  
+Lavora nella directory `cv-kit`.
 Adesso c'è anche la possibilità di eseguire dei test localmente su diverse macchine LXC e WM e Windows configurate sull'host Proxmox. Tu puoi ora eseguire il test per visionare se ad esempio correttamente vengono formattati e creati i PDF o analizzati l'OCR facendo i test con non so documenti demo che puoi trovare online, buste paga, C2 storici dell'Inps, lista dei contributi, che tipologia appunto di dati ti serve per poter creare un curriculum perfetto, destinato a un determinato mercato. Fai tu.
 
 ## Esecuzione
@@ -74,4 +74,3 @@ Produci un report con:
 - file generati e percorsi degli artefatti;
 - correzioni consigliate;
 - verifiche non eseguibili e relativo motivo."
-

@@ -34,14 +34,14 @@ No Windows package was installed because the VM session never became reachable. 
 
 These were downloaded as document-shape references, not as personal evidence:
 
-1. INPS, *Manuale Estratto conto Gestione Separata*: `public/inps-gestione-separata-manuale.pdf`  
-   URL: https://servizi2.inps.it/servizi/ECParasubordinati/manuali/ECParasubordinati_Manuale_Cittadino.pdf  
+1. INPS, *Manuale Estratto conto Gestione Separata*: `public/inps-gestione-separata-manuale.pdf`
+   URL: https://servizi2.inps.it/servizi/ECParasubordinati/manuali/ECParasubordinati_Manuale_Cittadino.pdf
    SHA-256: `42c626c60adecd6284dbfd2163e85743bd6094d0f46330cf32d0c9c561817f62`
-2. Regione Lazio, *Scheda servizi C2 certificato storico*: `public/lazio-c2-scheda.pdf`  
-   URL: https://www.regione.lazio.it/sites/default/files/2025-07/Scheda-servizi-CpI-C2-certificato-storico.pdf  
+2. Regione Lazio, *Scheda servizi C2 certificato storico*: `public/lazio-c2-scheda.pdf`
+   URL: https://www.regione.lazio.it/sites/default/files/2025-07/Scheda-servizi-CpI-C2-certificato-storico.pdf
    SHA-256: `2ef800021f067c045888a9b60a6449e1c689482de4f36f57614b0d60c8c487d07`
-3. Ministero del Lavoro, *SIGMA Inclusione - indicazioni operative* with a payslip example: `public/ministero-lavoro-cedolino-indicazioni.pdf`  
-   URL: https://www.lavoro.gov.it/temi-e-priorita/europa-e-fondi-europei/focus-on/pon-Inclusione/Documents/SIGMA-Inclusione-indicazioni-operative.pdf  
+3. Ministero del Lavoro, *SIGMA Inclusione - indicazioni operative* with a payslip example: `public/ministero-lavoro-cedolino-indicazioni.pdf`
+   URL: https://www.lavoro.gov.it/temi-e-priorita/europa-e-fondi-europei/focus-on/pon-Inclusione/Documents/SIGMA-Inclusione-indicazioni-operative.pdf
    SHA-256: `3c3f01a2bc97d1b24fcb0026391155d862fa7421ede30520233426409bb1faf4`
 
 Public PDF extraction produced 37, 1, and 41 pages respectively. All three used deterministic text extraction. A regex scan found zero CF-like matches and zero phone-like matches. The Ministry PDF contains an official contact email; it is retained only as part of a public reference document.
