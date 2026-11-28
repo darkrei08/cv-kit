@@ -34,8 +34,8 @@ Source of truth: this document plus repository code, workflow files, and observe
 
 - L2: "## Obiettivo
 
-Verifica la piattaforma e GitHub Actions nel progetto `cv-kit`.  
-Esegui la `dimolemtaizone` step by step e rendi visibile l’avanzamento.  
+Verifica la piattaforma e GitHub Actions nel progetto `cv-kit`.
+Esegui la `dimolemtaizone` step by step e rendi visibile l’avanzamento.
 Crea tanti commit locali e pusha tutto sul repo remoto al termine.
 
 ## Contesto
@@ -61,5 +61,5 @@ Crea tanti commit locali e pusha tutto sul repo remoto al termine.
 
 ## Output
 
-Riporta i passaggi eseguiti, i commit creati, le verifiche effettuate e l’esito del push.  
+Riporta i passaggi eseguiti, i commit creati, le verifiche effettuate e l’esito del push.
 Indica anche eventuali problemi rimasti o controlli non eseguibili."
