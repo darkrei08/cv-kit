@@ -55,17 +55,20 @@ what one line does.
 - **A scale with real jumps.** 10 pt for the body, and headings that are clearly
   different — not 10.5. If the eye has to compare two headings to tell them apart, they
   are the same level.
-- **Line length matters more than font size** for readability. Around 80 characters per
-  line is the target. A 30 mm right margin is one way to reach it; a two-column tail is
-  another.
-- **Left-aligned, never justified**, in a single-column document.
-- Size floors are set by legibility, not by the desire to fit more: 9.5 pt for body
-  text is a practical floor for a dense CV, and going below it to save a page is a bad
-  trade.
+- **Line length matters more than font size** for readability. WCAG 1.4.8 gives 80
+  characters as a maximum for a conforming web presentation, not a universal print
+  target ([W3C](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html)).
+  This repository accepts a wider measure for dense bullet fragments; the exact setting
+  belongs in `typography-and-print.md` and is a `PROJECT RULE`, not a law.
+- **Left-aligned, never justified**, in a single-column document. The single-column
+  choice is the parser-oriented project variant, not a universal requirement.
+- Size floors are project settings: ATS body text stays at 10 pt, designed body text is
+  currently 9.2 pt (`src/cvkit/theme.py`). Do not lower either value to rescue an
+  overflowing page; shorten or restructure the content instead.
 
 ## Colour, and the black-and-white test
 
-Colour is permitted in the version printed and handed to a person; it is pointless in
+Colour is permitted in the version printed and handed to a person; it is optional in
 the version a parser reads. Two constraints apply in both cases:
 
 1. **No information may be carried by colour alone.** If a green heading means
@@ -74,13 +77,18 @@ the version a parser reads. Two constraints apply in both cases:
    teal becomes a pale grey and disappears. Convert the PDF to greyscale and read it:
    anything that fades is a colour choice that was doing structural work.
 
-Contrast targets for text are the same on paper as on screen: a body text contrast
-ratio of 4.5:1 against its background, and 3:1 for large text.
+For digital previews, WCAG 2.2 gives 4.5:1 for normal text and 3:1 for large text
+([contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum)).
+Use those ratios as a conservative screen proxy when reviewing the PDF or HTML, not as a
+normative conformance claim for ink on paper. Paper contrast depends on ink, stock,
+lighting and the printer; the greyscale test remains the practical gate.
 
 ## Two documents, not one compromise
 
-The central architectural decision in this repository: **the same data is rendered
-twice** instead of being forced into one document that satisfies neither reader.
+The central **project decision** in this repository: **the same data is rendered twice**
+instead of being forced into one document that satisfies neither reader. It is not a
+universal industry requirement and must be revisited if a destination portal requires a
+single template.
 
 The parser wants one column, no table, no image, no text box, and extractable text. The
 person wants a page that is pleasant to read, which often means a photo, a second
@@ -108,7 +116,8 @@ Run this before sending anything. It takes two minutes and catches almost everyt
 - [ ] Is there a section whose content is a single short line? Merge it.
 
 **Line level**
-- [ ] Is any line of text longer than about 80 characters?
+- [ ] Is the line measure appropriate for this variant? Treat 80 characters as a web
+  maximum, not as a universal print rule; do not let dense bullets become hard to scan.
 - [ ] Are the dates aligned the same way in every entry?
 - [ ] Is any bullet longer than three lines? Split or cut it.
 

@@ -1,6 +1,6 @@
 # ATS constraints
 
-This document is the contract between the CV a person reads and the CV software reads: what stops an applicant-tracking system (ATS) from extracting text, what does not, what a build pipeline can assert, how keywords are chosen, and how to test a file by hand. Read it before changing layout code: every rule maps to a check in `src/cvkit/qa.py`, so a layout change that defeats one of those checks is a regression.
+This document is the contract between the CV a person reads and the CV software reads: what stops an applicant-tracking system (ATS) from extracting text, what does not, what a build pipeline can assert, how keywords are chosen, and how to test a file by hand. Vendor evidence is parser-specific; a Greenhouse, Oracle, Workday, Indeed, SAP, LinkedIn, or Lever rule is not a universal ATS law. Project rules are labelled as such, and unsupported generalisations remain `UNVERIFIED`. Read it before changing layout code: every local rule maps to a check in `src/cvkit/qa.py`, so a layout change that defeats one of those checks is a regression.
 
 ## What breaks extraction
 
@@ -23,7 +23,7 @@ Rows marked UNVERIFIED rest on the absence of a documented cause, not on a vendo
 |---|---|
 | Bold, italic, literal bullet characters | Oracle: "Resume Parsing has no impact on the formatting of a text (bold, italics, bullets)" ([Oracle Taleo](https://docs.oracle.com/en/cloud/saas/taleo-enterprise/21b/otrec/candidate-management.html)) |
 | Text colour | Absent from Greenhouse's published cause list. UNVERIFIED as an explicit statement |
-| Font family, including sans-serif | Absent from the cause list; Indeed still suggests sans-serif because "some ATS systems may struggle to read serif characters" while listing Times New Roman among its examples: a preference, not a rule ([Indeed Italia](https://it.indeed.com/guida-alla-carriera/cv-lettere-presentazione/software-ats-cv)) |
+| Font family, including sans-serif | No universal parser rule is established. The current Indeed Italia guide names Arial, Calibri and Verdana as examples; treat that as platform guidance, not a serif prohibition ([Indeed Italia](https://it.indeed.com/guida-alla-carriera/cv-lettere-presentazione/software-ats-cv)) |
 | Section headings in capitals | Both presets capitalise section headings (`src/cvkit/variants.py:51`); case is a character property, not a container. UNVERIFIED |
 | Page breaks | They change page count, not characters; the real risks are the variant's target length and overflow (`src/cvkit/qa.py:119-129`, `src/cvkit/qa.py:143-146`). UNVERIFIED |
 
@@ -72,28 +72,33 @@ For layout work:
 ## Keywords
 
 - Use 10 to 14 comma-separated terms; fewer than 10 raises `few-keywords` (`src/cvkit/model.py:275-278`).
-- Include only terms a record supports: an employer reference, certificate, licence, tool or practical test. A vacancy's requirement is evidence about the employer's wish, not about the candidate; Indeed's guidance is to mirror the advert only "purché corrisponda alle abilità reali", provided it matches real abilities ([Indeed Italia](https://it.indeed.com/guida-alla-carriera/cv-lettere-presentazione/software-ats-cv)).
-- Put them where a parser reads: the headline under the contact block, the profile paragraph, the duty bullets and the competences list, where the keyword line renders as an ordinary bullet (`src/cvkit/variants.py:110-117`). Indeed describes the scan as top to bottom and left to right and warns against reordering blocks ([Indeed Italia](https://it.indeed.com/guida-alla-carriera/cv-lettere-presentazione/software-ats-cv)).
-- Spell acronyms out beside the short form, and use the full standard job title and the company's legal name: Indeed warns that not every system recognises abbreviations, and Greenhouse lists incomplete job titles and company names without an identifying word among the causes of poor parsing ([Indeed Italia](https://it.indeed.com/guida-alla-carriera/cv-lettere-presentazione/software-ats-cv), [Greenhouse parse](https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse)).
+- Include only terms a record supports: an employer reference, certificate, licence, tool or practical test. A vacancy's requirement is evidence about the employer's wish, not about the candidate; Indeed's current guidance says to use keywords when they describe the candidate's real experience and skills ([Indeed Italia](https://it.indeed.com/guida-alla-carriera/cv-lettere-presentazione/software-ats-cv)).
+- Put them in ordinary paragraphs and headings in the intended reading order: the headline under the contact block, the profile paragraph, duty bullets and competences list, where the keyword line renders as an ordinary bullet (`src/cvkit/variants.py:110-117`). This placement is a project rule based on predictable text order, not proof that every parser scans top to bottom and left to right.
+- Spell acronyms out beside the short form, and use the full standard job title and the company's legal name. Greenhouse documents incomplete job titles and company names without an identifying word as parse risks; the acronym rule is a cross-parser project precaution ([Greenhouse parse](https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse)).
 - Replace age cues with countable periods; the model warns on "40 years" and suggests the verifiable form, for example "17 years with one employer" (`src/cvkit/model.py:177`, `src/cvkit/model.py:254-257`).
 
 ## File format, by platform
 
 | Platform | Accepts | Ceiling that matters |
 |---|---|---|
-| Indeed (job seeker) | Screening software generally prefers `.docx` ([Indeed Italia](https://it.indeed.com/guida-alla-carriera/cv-lettere-presentazione/software-ats-cv)). Accepted extensions and the reported 5 MB cap: UNVERIFIED |
+| Indeed (job seeker) | `.docx` and PDF are both common in the current guide; some ATS may process `.docx` more easily. Accepted extensions and an upload ceiling are `UNVERIFIED` on the first-party pages checked ([Indeed Italia](https://it.indeed.com/guida-alla-carriera/cv-lettere-presentazione/software-ats-cv), [Indeed help](https://www.indeed.com/help/job-seekers/articles/11314976176141-domande-frequenti-creare-caricare-e-gestire-un-file-cv) |
 | Greenhouse | `.doc`, `.docx`, `.pdf`, `.rtf`, `.txt`; uploads to 100 MB, but parsing stops above 2.5 MB | [Greenhouse formats](https://support.greenhouse.io/hc/en-us/articles/360052218132-Supported-formats-for-resumes-cover-letters-and-other-candidate-uploads), [Greenhouse parse](https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse) |
-| Workday | the resume attached to the application; results vary with "format and order of words" and image-based styles should be avoided. No published format list was confirmed | [Workday](https://doc.workday.com/admin-guide/en-us/human-capital-management/recruiting/candidates/set-up-prospects-and-candidates/hdc1552497830785.html) |
+| Workday | the resume attached to the application; results vary with "format and order of words" and image-based styles should be avoided. No published format list was confirmed. Workday also documents that Languages and Skills are not auto-filled when configured as hidden fields | [Workday](https://doc.workday.com/admin-guide/en-us/human-capital-management/recruiting/candidates/set-up-prospects-and-candidates/hdc1552497830785.html) |
 | SAP SuccessFactors | Word, PDF or plain text; 5 MB default, raisable to 10 MB by the administrator | [SAP KBA 2081556](https://userapps.support.sap.com/sap/support/knowledge/en/2081556) |
-| Oracle Taleo (legacy parse flow) | `.doc`, `.docx`, `.wpd`, `.txt`, `.rtf`, `.html`, `.pdf`, `.xls`, `.xlsx`, `.odt`; 100 KB per resume or the administrator's value | [Oracle Taleo](https://docs.oracle.com/en/cloud/saas/taleo-enterprise/21b/otrec/candidate-management.html) |
+| Oracle Taleo (legacy 21B parse flow) | `.doc`, `.docx`, `.wpd`, `.txt`, `.rtf`, `.html`, `.pdf`, `.xls`, `.xlsx`, `.odt`; 100 KB per resume or the administrator's value. Treat this as dated legacy evidence, not a current Taleo-wide limit | [Oracle Taleo 21B](https://docs.oracle.com/en/cloud/saas/taleo-enterprise/21b/otrec/candidate-management.html) |
 | LinkedIn | Microsoft Word or PDF; "we recommend a file size less than 2MB"; the four most recent resumes are kept | [LinkedIn Help](https://www.linkedin.com/help/linkedin/answer/a510363) |
+| Lever | Word, PDF, RTF, WordPerfect, HTML, MS Office HTML, ODF; 10 MB; the parser cannot read information inside image files such as JPG or PNG | [Lever resume parsing](https://help.lever.co/s/article/Understanding-Resume-Parsing) |
 
-- Send `.docx` when the portal accepts it and the advert is silent: it exposes paragraphs and headings as structure, and Indeed warns that an unusual format can stop the software reading the information ([Indeed Italia](https://it.indeed.com/guida-alla-carriera/cv-lettere-presentazione/software-ats-cv)). Send PDF when the platform or advert asks for it, and only with a real text layer.
-- Stay under the tightest verified ceiling, LinkedIn's recommended 2 MB; Taleo's 100 KB default sits far below it, so assert against the ceiling the target platform declares. PDF/A is archival: none of the vendor pages verified here mentions PDF/A or tagged PDF as a parsing requirement (UNVERIFIED as a general statement).
+- Send `.docx` when the portal accepts it and the advert is silent: it exposes paragraphs and headings as structure, and Indeed says some ATS may process it more easily. Send PDF when the platform or advert asks for it, and only with a real text layer. Do not call either extension universally safe.
+- Use the destination's declared ceiling. LinkedIn recommends under 2 MB; Greenhouse says parsing stops above 2.5 MB; SAP's public KBA states 5 MB by default; Oracle's 100 KB value is dated 21B legacy evidence; Lever documents 10 MB. If the target publishes no ceiling, keep the file small and mark the value `UNVERIFIED` rather than inventing one. PDF/A is archival: no vendor page checked here establishes it as an ATS requirement.
 
 ## Test a file yourself
 
-1. Select a line of the PDF with the mouse, copy it and paste it into a plain text editor. If nothing arrives, or you see boxes, there is no text layer: the file is a scan or an outlined export ([Greenhouse parse](https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse)).
+1. Select a line of the PDF with the mouse, copy it and paste it into a plain text editor. If nothing arrives, or you see boxes, there is no text layer: the file is a scan or an outlined export ([Greenhouse parse](https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse)). Lever gives the same practical test: try highlighting the text before upload ([Lever resume parsing](https://help.lever.co/s/article/Understanding-Resume-Parsing)).
 2. Search the PDF (Ctrl+F) for one keyword, one year and your phone number: a miss means the term exists only inside a picture, and a phone number that appears only in the header or footer band belongs in the body ([Greenhouse parse](https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse)).
 3. Count the pages, then run `cvkit qa out --expect-pages 2`.
-4. Read the pasted text from top to bottom: if the order jumps between blocks, the document has columns.
+4. Read the pasted text in the intended order: if it jumps between blocks, the document likely has columns or floating layout.
+
+## Source and status boundary
+
+Vendor documentation describes one parser or upload flow at a time. The local page-count, text-layer, table, image, forbidden-field, keyword-count and printable-area gates are `PROJECT RULE`s implemented in `src/cvkit/qa.py` and `src/cvkit/model.py`; they are valuable regression tests, not claims about every ATS. Re-check platform rows before relying on them because help pages and parser versions change.
