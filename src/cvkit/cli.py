@@ -266,7 +266,7 @@ def cmd_build(args) -> int:
     result = build_all(cv, out_dir, translations=translations or None,
                        timeline_png=str(png) if png else None, exports=exports,
                        backend=args.backend, prefix=args.prefix,
-                       asset_dir=directory)
+                       asset_dir=directory, normalize_pdf=args.normalize_pdf)
     if args.text:
         for name, _spec in DEFAULT_PLAN.items():
             docx = result.files.get(f"{name}.docx")
@@ -337,6 +337,7 @@ def cmd_update(args) -> int:
             documents,
             output_dir=args.output,
             apply=args.apply,
+            normalize_pdf=args.normalize_pdf,
         )
     except (DocumentReadError, UpdateError, RuntimeError) as exc:
         print(f"update failed: {exc}", file=sys.stderr)
@@ -377,7 +378,7 @@ def cmd_html(args) -> int:
         made.append(html_path)
         if not args.no_pdf:
             try:
-                made.append(html_to_pdf(html_path))
+                made.append(html_to_pdf(html_path, normalize=args.normalize_pdf))
             except RuntimeError as exc:
                 print(f"  {lang}: {exc}", file=sys.stderr)
     for path in made:
@@ -422,6 +423,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_build.add_argument("--backend", default="auto",
                          choices=("auto", "word", "docx2pdf", "libreoffice"))
     p_build.add_argument("--prefix", default=None, help="override the file-name stem")
+    p_build.add_argument("--normalize-pdf", action="store_true",
+                         help="rewrite produced PDFs with Ghostscript")
     p_build.set_defaults(func=cmd_build)
 
     p_qa = sub.add_parser(
@@ -439,8 +442,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_update = sub.add_parser(
         "update",
         help="analyse source documents and create a reviewed CV update PDF",
-        description=("Analyse DOCX, PDF, Markdown, or text sources. Extracted text, "
-                     "suggestions, and final content stay in separate artifacts. "
+        description=("Analyse DOCX, DOC, DOCM, ODT, RTF, HTML, Markdown, text, PDF, "
+                     "or image sources. Extracted text, suggestions, and final content "
+                     "stay in separate artifacts. Scanned PDFs and images use Tesseract. "
                      "Use --apply only after accepting suggestions."),
     )
     p_update.add_argument("project", nargs="?", default=".")
@@ -448,6 +452,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_update.add_argument("-o", "--output", default="out")
     p_update.add_argument("--apply", action="store_true",
                           help="apply ACCEPTED suggestions from research/suggestions.json")
+    p_update.add_argument("--normalize-pdf", action="store_true",
+                          help="rewrite the updated PDF with Ghostscript")
     p_update.set_defaults(func=cmd_update)
 
     p_diagram = sub.add_parser("diagram", help="render the career timeline")
@@ -462,6 +468,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_html.add_argument("-o", "--output", default="out")
     p_html.add_argument("--designed", action="store_true")
     p_html.add_argument("--no-pdf", action="store_true")
+    p_html.add_argument("--normalize-pdf", action="store_true",
+                        help="rewrite the HTML PDF with Ghostscript")
     p_html.set_defaults(func=cmd_html)
 
     p_single = sub.add_parser("single", help="build one part on its own")

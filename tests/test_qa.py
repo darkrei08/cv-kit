@@ -6,7 +6,7 @@ from docx import Document
 from test_build import make_cv
 
 from cvkit.builder import _stem
-from cvkit.exporters import backends, export_text
+from cvkit.exporters import backends, export_text, find_ghostscript, normalize_pdf
 from cvkit.qa import default_forbidden_tokens, inspect_docx, inspect_pdf, qa_cv
 
 
@@ -107,7 +107,8 @@ def test_stem_is_surname_first():
 
 def test_backend_report_has_the_expected_keys():
     state = backends()
-    assert set(state) == {"word", "docx2pdf", "libreoffice", "pandoc"}
+    assert set(state) == {"word", "docx2pdf", "libreoffice", "java", "pandoc",
+                           "tesseract", "ghostscript", "weasyprint"}
 
 
 def test_text_export_without_pandoc(tmp_path, monkeypatch):
@@ -126,6 +127,36 @@ def test_text_export_without_pandoc(tmp_path, monkeypatch):
     content = out.read_text(encoding="utf-8")
     assert "Test Person" in content
     assert "Periodo | 01/2020" in content
+
+
+def test_normalize_pdf_reports_a_missing_engine(tmp_path, monkeypatch):
+    source = tmp_path / "source.pdf"
+    source.write_bytes(b"not a real pdf")
+    monkeypatch.setattr("cvkit.exporters.find_ghostscript", lambda: None)
+
+    with pytest.raises(RuntimeError, match="Ghostscript is not installed"):
+        normalize_pdf(source, tmp_path / "normalized.pdf")
+
+
+def test_ghostscript_normalizes_a_pdf(tmp_path):
+    pymupdf = pytest.importorskip("pymupdf")
+    if not find_ghostscript():
+        pytest.skip("Ghostscript is not installed")
+    source = tmp_path / "source.pdf"
+    document = pymupdf.open()
+    document.new_page().insert_text((72, 72), "normalization test")
+    document.save(str(source))
+    document.close()
+
+    normalized = normalize_pdf(source, tmp_path / "normalized.pdf")
+
+    assert normalized.exists()
+    checked = pymupdf.open(str(normalized))
+    assert "normalization test" in checked[0].get_text()
+    checked.close()
+
+    normalize_pdf(normalized)
+    assert normalized.exists()
 
 
 def test_pdf_report_without_a_pdf_file_is_a_clean_error(tmp_path):

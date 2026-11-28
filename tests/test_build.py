@@ -98,6 +98,19 @@ def test_build_all_writes_the_expected_files_without_pdf(tmp_path):
     assert any("DESIGNED" in n for n in names)
 
 
+def test_build_all_keeps_notes_only_in_the_master(tmp_path):
+    cv = make_cv(tmp_path)
+    result = build_all(cv, tmp_path / "out", exports=("docx",))
+
+    master = Document(str(next(path for path in result.files.values() if "Master" in path.name)))
+    fascicolo = Document(str(next(path for path in result.files.values() if "Fascicolo" in path.name)))
+
+    master_text = "\n".join(paragraph.text for paragraph in master.paragraphs)
+    fascicolo_text = "\n".join(paragraph.text for paragraph in fascicolo.paragraphs)
+    assert "Note di verifica" in master_text
+    assert "Note di verifica" not in fascicolo_text
+
+
 def test_build_all_adds_a_translated_ats_file(tmp_path):
     cv = make_cv(tmp_path)
     translated = make_cv(tmp_path)

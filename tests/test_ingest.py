@@ -59,7 +59,7 @@ def test_read_docx_document_extracts_paragraphs_and_tables(tmp_path):
 
 
 def test_unsupported_or_empty_documents_fail_clearly(tmp_path):
-    unsupported = tmp_path / "photo.jpg"
+    unsupported = tmp_path / "archive.zip"
     unsupported.write_bytes(b"not a document")
     empty = tmp_path / "empty.txt"
     empty.write_text("   ", encoding="utf-8")
@@ -68,6 +68,64 @@ def test_unsupported_or_empty_documents_fail_clearly(tmp_path):
         read_document(unsupported)
     with pytest.raises(DocumentReadError, match="contains no extractable text"):
         read_document(empty)
+
+
+def test_external_document_reports_a_missing_engine(tmp_path, monkeypatch):
+    from cvkit import ingest
+
+    monkeypatch.setattr(ingest, "find_pandoc", lambda: None)
+    monkeypatch.setattr(ingest, "find_libreoffice", lambda: None)
+    path = tmp_path / "history.rtf"
+    path.write_text(r"{\rtf1\ansi history}", encoding="ascii")
+
+    with pytest.raises(DocumentReadError, match="needs Pandoc or LibreOffice"):
+        read_document(path)
+
+
+def test_ocr_reports_a_missing_engine(tmp_path, monkeypatch):
+    from cvkit import ingest
+
+    monkeypatch.setattr(ingest, "find_tesseract", lambda: None)
+    path = tmp_path / "scan.png"
+    path.write_bytes(b"not an image")
+
+    with pytest.raises(DocumentReadError, match="OCR requires Tesseract"):
+        read_document(path)
+
+
+def test_read_rtf_document_uses_an_external_engine(tmp_path):
+    from cvkit.exporters import find_libreoffice, find_pandoc
+
+    if not find_pandoc() and not find_libreoffice():
+        pytest.skip("Pandoc or LibreOffice is not installed")
+    path = tmp_path / "history.rtf"
+    path.write_text(r"{\\rtf1\\ansi Maria Rossi\\par Esperienza 2020}", encoding="ascii")
+
+    document = read_document(path)
+
+    assert "Maria Rossi" in document.text
+    assert document.media_type == "application/rtf"
+    assert "extraction via" in document.extraction
+
+
+def test_read_image_document_uses_tesseract(tmp_path):
+    from PIL import Image, ImageDraw, ImageFont
+
+    from cvkit.exporters import find_tesseract
+
+    if not find_tesseract():
+        pytest.skip("Tesseract is not installed")
+    path = tmp_path / "scan.png"
+    image = Image.new("RGB", (1000, 180), "white")
+    draw = ImageDraw.Draw(image)
+    draw.text((30, 40), "MARIA ROSSI 2020", fill="black", font=ImageFont.load_default(size=48))
+    image.save(path)
+
+    document = read_document(path)
+
+    assert "MARIA" in document.text.upper()
+    assert "ROSSI" in document.text.upper()
+    assert document.extraction.startswith("OCR via Tesseract")
 
 
 def test_phone_signal_does_not_consume_a_following_year_range(tmp_path):

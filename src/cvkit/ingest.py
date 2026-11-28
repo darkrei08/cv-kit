@@ -10,14 +10,20 @@ import copy
 import hashlib
 import json
 import re
+import subprocess
+import tempfile
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+from .exporters import find_libreoffice, find_pandoc, find_tesseract
 from .guide import CHANNELS, CHECKLIST, PRINT_RULES
 from .html_render import html_to_pdf, render_html
 from .model import CV, validate
 
-SUPPORTED_SUFFIXES = (".docx", ".md", ".pdf", ".txt")
+SUPPORTED_SUFFIXES = (
+    ".docx", ".docm", ".doc", ".odt", ".rtf", ".html", ".htm",
+    ".md", ".pdf", ".txt", ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".webp",
+)
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 PHONE_RE = re.compile(r"(?<!\w)(?:\+?\d[\d \t().-]{6,}\d)(?!\w)")
 URL_RE = re.compile(r"https?://[^\s)>]+")
@@ -40,6 +46,7 @@ class ExtractedDocument:
     text: str
     sha256: str
     signals: dict[str, list[str]]
+    extraction: str = "deterministic text extraction; no inferred facts"
 
     def as_markdown(self) -> str:
         signals = "\n".join(
@@ -52,7 +59,7 @@ class ExtractedDocument:
             f"- Original path: `{self.path}`\n"
             f"- Media type: {self.media_type}\n"
             f"- SHA-256: `{self.sha256}`\n"
-            f"- Extraction: deterministic text extraction; no inferred facts\n\n"
+            f"- Extraction: {self.extraction}\n\n"
             f"## Detected signals\n\n{signals}\n\n"
             f"## Verbatim text\n\n{self.text.rstrip()}\n"
         )
@@ -127,6 +134,91 @@ def _docx_text(path: Path) -> str:
         raise DocumentReadError(f"{path}: cannot read DOCX: {exc}") from exc
 
 
+def _external_text(path: Path) -> str:
+    suffix = path.suffix.lower()
+    libreoffice = find_libreoffice() if suffix in {".doc", ".docm"} else None
+    pandoc = find_pandoc() if libreoffice is None else None
+    if pandoc:
+        command = [pandoc, str(path), "-t", "plain", "--wrap=none"]
+        label = "Pandoc"
+    else:
+        libreoffice = libreoffice or find_libreoffice()
+        if not libreoffice:
+            engine = "LibreOffice" if suffix in {".doc", ".docm"} else "Pandoc or LibreOffice"
+            install = "libreoffice-writer" if suffix in {".doc", ".docm"} else "pandoc or libreoffice-writer"
+            raise DocumentReadError(f"{path}: this format needs {engine}; install {install}")
+        with tempfile.TemporaryDirectory(dir=str(path.parent)) as temporary:
+            profile = Path(temporary) / "profile"
+            profile.mkdir()
+            output = Path(temporary) / f"{path.stem}.txt"
+            command = [
+                libreoffice,
+                f"-env:UserInstallation={profile.as_uri()}",
+                "--headless", "--norestore", "--convert-to", "txt:Text",
+                "--outdir", temporary, str(path),
+            ]
+            try:
+                result = subprocess.run(command, capture_output=True, text=True,
+                                        encoding="utf-8", errors="replace", timeout=180)
+            except OSError as exc:
+                raise DocumentReadError(f"{path}: cannot start LibreOffice: {exc}") from exc
+            if result.returncode != 0 or not output.exists():
+                detail = (result.stderr or result.stdout).strip()[:400]
+                raise DocumentReadError(f"{path}: LibreOffice conversion failed: {detail}")
+            return output.read_text(encoding="utf-8", errors="replace")
+
+    try:
+        result = subprocess.run(command, capture_output=True, text=True,
+                                encoding="utf-8", errors="replace", timeout=180)
+    except OSError as exc:
+        raise DocumentReadError(f"{path}: cannot start {label}: {exc}") from exc
+    if result.returncode != 0:
+        detail = (result.stderr or result.stdout).strip()[:400]
+        raise DocumentReadError(f"{path}: {label} conversion failed: {detail}")
+    return result.stdout
+
+
+def _tesseract_language(tesseract: str, path: Path) -> str:
+    try:
+        result = subprocess.run([tesseract, "--list-langs"], capture_output=True, text=True,
+                                encoding="utf-8", errors="replace", timeout=30)
+    except OSError as exc:
+        raise DocumentReadError(f"{path}: cannot start Tesseract: {exc}") from exc
+    if result.returncode != 0:
+        detail = (result.stderr or result.stdout).strip()[:300]
+        raise DocumentReadError(f"{path}: cannot list Tesseract languages: {detail}")
+    languages = {line.strip() for line in result.stdout.splitlines()
+                 if line.strip() and not line.lower().startswith("list of available")}
+    selected = [language for language in ("ita", "eng") if language in languages]
+    if not selected:
+        raise DocumentReadError(
+            f"{path}: Tesseract has no ita or eng language data; "
+            "install tesseract-ocr-ita and tesseract-ocr-eng"
+        )
+    return "+".join(selected)
+
+
+def _ocr_image(path: Path, *, tesseract: str | None = None,
+               language: str | None = None) -> str:
+    tesseract = tesseract or find_tesseract()
+    if not tesseract:
+        raise DocumentReadError(
+            f"{path}: OCR requires Tesseract; install tesseract-ocr and tesseract-ocr-ita"
+        )
+    language = language or _tesseract_language(tesseract, path)
+    try:
+        result = subprocess.run(
+            [tesseract, str(path), "stdout", "-l", language, "--psm", "3"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180,
+        )
+    except OSError as exc:
+        raise DocumentReadError(f"{path}: cannot start Tesseract: {exc}") from exc
+    if result.returncode != 0:
+        detail = (result.stderr or result.stdout).strip()[:400]
+        raise DocumentReadError(f"{path}: Tesseract OCR failed: {detail}")
+    return result.stdout
+
+
 def _pdf_text(path: Path) -> str:
     try:
         import pymupdf
@@ -144,6 +236,38 @@ def _pdf_text(path: Path) -> str:
         raise DocumentReadError(f"{path}: cannot read PDF: {exc}") from exc
 
 
+def _ocr_pdf(path: Path) -> str:
+    tesseract = find_tesseract()
+    if not tesseract:
+        raise DocumentReadError(
+            f"{path}: scanned PDF needs Tesseract; "
+            "install tesseract-ocr and tesseract-ocr-ita"
+        )
+    try:
+        import pymupdf
+    except Exception as exc:
+        raise DocumentReadError(
+            f"{path}: scanned PDF OCR requires PyMuPDF; install cvkit[qa]"
+        ) from exc
+    language = _tesseract_language(tesseract, path)
+    try:
+        document = pymupdf.open(str(path))
+        try:
+            with tempfile.TemporaryDirectory(dir=str(path.parent)) as temporary:
+                texts = []
+                for index, page in enumerate(document):
+                    image = Path(temporary) / f"page-{index + 1}.png"
+                    page.get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False).save(str(image))
+                    texts.append(_ocr_image(image, tesseract=tesseract, language=language))
+                return "\n".join(texts)
+        finally:
+            document.close()
+    except DocumentReadError:
+        raise
+    except Exception as exc:
+        raise DocumentReadError(f"{path}: cannot OCR PDF: {exc}") from exc
+
+
 def read_document(path: str | Path, *, source_id: str | None = None) -> ExtractedDocument:
     path = Path(path).expanduser().resolve()
     if not path.exists() or not path.is_file():
@@ -153,6 +277,7 @@ def read_document(path: str | Path, *, source_id: str | None = None) -> Extracte
         supported = ", ".join(SUPPORTED_SUFFIXES)
         raise DocumentReadError(f"{path}: unsupported extension; supported: {supported}")
 
+    extraction = "deterministic text extraction; no inferred facts"
     if suffix in {".md", ".txt"}:
         try:
             text = path.read_text(encoding="utf-8")
@@ -164,9 +289,28 @@ def read_document(path: str | Path, *, source_id: str | None = None) -> Extracte
     elif suffix == ".docx":
         text = _docx_text(path)
         media_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-    else:
+    elif suffix == ".pdf":
         text = _pdf_text(path)
         media_type = "application/pdf"
+        if not text.strip():
+            text = _ocr_pdf(path)
+            extraction = "OCR via Tesseract (ita+eng); verify every extracted fact"
+    elif suffix in {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".webp"}:
+        text = _ocr_image(path)
+        media_type = "image/*"
+        extraction = "OCR via Tesseract (ita+eng); verify every extracted fact"
+    else:
+        text = _external_text(path)
+        media_type = {
+            ".doc": "application/msword",
+            ".docm": "application/vnd.ms-word.document.macroEnabled.12",
+            ".odt": "application/vnd.oasis.opendocument.text",
+            ".rtf": "application/rtf",
+            ".html": "text/html",
+            ".htm": "text/html",
+        }[suffix]
+        engine = "LibreOffice" if suffix in {".doc", ".docm"} or not find_pandoc() else "Pandoc"
+        extraction = f"text extraction via {engine}; no inferred facts"
 
     text = text.strip()
     if not text:
@@ -178,6 +322,7 @@ def read_document(path: str | Path, *, source_id: str | None = None) -> Extracte
         text=text,
         sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
         signals=_signals(text),
+        extraction=extraction,
     )
 
 
@@ -362,6 +507,7 @@ def update_project(
     *,
     output_dir: str | Path = "out",
     apply: bool = False,
+    normalize_pdf: bool = False,
 ) -> UpdateResult:
     project_dir = Path(project_dir).resolve()
     research_dir = project_dir / "research"
@@ -400,7 +546,7 @@ def update_project(
     html_path = output_dir / f"{stem}_CV_UPDATED.html"
     pdf_path = output_dir / f"{stem}_CV_UPDATED.pdf"
     render_html(final_cv, html_path, designed=True, title=f"{final_cv.contact.name} — updated CV")
-    html_to_pdf(html_path, pdf_path)
+    html_to_pdf(html_path, pdf_path, normalize=normalize_pdf)
     return UpdateResult(
         extracted=tuple(extracted_paths),
         suggestions=research_dir / "suggestions.json",

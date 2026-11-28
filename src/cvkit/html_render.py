@@ -197,7 +197,8 @@ def render_html(cv: CV, path: str | Path, *, designed: bool = False,
     return path
 
 
-def html_to_pdf(html_path: str | Path, pdf_path: str | Path | None = None) -> Path:
+def html_to_pdf(html_path: str | Path, pdf_path: str | Path | None = None,
+                normalize: bool = False) -> Path:
     """Convert an HTML file to PDF with WeasyPrint."""
     html_path = Path(html_path)
     pdf_path = Path(pdf_path) if pdf_path else html_path.with_suffix(".pdf")
@@ -214,4 +215,8 @@ def html_to_pdf(html_path: str | Path, pdf_path: str | Path | None = None) -> Pa
             f"(import error: {exc})"
         ) from exc
     HTML(filename=str(html_path)).write_pdf(str(pdf_path))
+    if normalize:
+        from .exporters import normalize_pdf
+
+        normalize_pdf(pdf_path)
     return pdf_path

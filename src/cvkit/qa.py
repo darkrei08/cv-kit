@@ -18,6 +18,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from docx.oxml.ns import qn
+
 from .model import CV, Finding, validate
 
 #: A4 in points, and the point where the printable area ends with 14 mm margins.
@@ -86,10 +88,9 @@ def inspect_docx(path: str | Path, *, expect_tables: int | None = None,
                        f"{images} image(s) in a portal-facing document")
 
     # Text boxes and floating frames are invisible to most parsers.
-    xml = document.element.xml
     for tag, label in (("w:txbxContent", "text box"),
                        ("w:framePr", "floating frame")):
-        if tag in xml:
+        if next(document.element.iter(qn(tag)), None) is not None:
             level = "error" if variant in {"ats", "ats_en", "portal"} else "warning"
             report.add(level, "hidden-text-container", f"document contains a {label}")
 

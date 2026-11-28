@@ -47,6 +47,13 @@ def test_qa_help_states_gate_severity():
     assert "warnings do not" in result.stdout
 
 
+def test_conversion_help_lists_pdf_normalization():
+    for command in ("build", "html", "update"):
+        result = run("-m", "cvkit", command, "--help")
+        assert result.returncode == 0
+        assert "normalize-pdf" in result.stdout
+
+
 def test_update_analyzes_sources_and_creates_pdf_without_editing_source(tmp_path):
     pytest.importorskip("weasyprint")
     project = tmp_path / "person"
@@ -70,7 +77,7 @@ def test_update_analyzes_sources_and_creates_pdf_without_editing_source(tmp_path
 def test_update_rejects_unsupported_documents(tmp_path):
     project = tmp_path / "person"
     assert run("-m", "cvkit", "init", str(project)).returncode == 0
-    source = tmp_path / "photo.jpg"
+    source = tmp_path / "archive.zip"
     source.write_bytes(b"not a document")
 
     result = run("-m", "cvkit", "update", str(project), str(source))
