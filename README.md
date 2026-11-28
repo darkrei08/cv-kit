@@ -52,6 +52,7 @@ my-cv/
 ├── cv_data.py          # edit this: the CV data model
 ├── AGENTS.md           # project-specific editing rules
 ├── README.md           # project instructions
+├── .gitignore          # generated output and Python cache exclusions
 ├── assets/             # photo, signature, and other assets
 └── research/
     ├── sources.md      # source register for claims and guidance
@@ -276,6 +277,9 @@ and Windows, plus a LibreOffice PDF job. See [`.github/workflows/ci.yml`](.githu
 - [Knowledge base](docs/knowledge/): source-backed Italian, European, ATS, and print
   guidance.
 - [Contribution guide](CONTRIBUTING.md): repository checks and development conventions.
+- [Agent instructions](AGENTS.md): repeatable rules for creating and reviewing new CV projects.
+- [Agent workflow docs](docs/agents/): issue, triage, and domain-document conventions.
+- [Reusable skills](skills/): CV engineering and visual document-review guidance.
 
 ## Licence
 

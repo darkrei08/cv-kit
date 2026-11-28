@@ -15,6 +15,11 @@ venv/
 examples/demo/out/
 /out/
 
+# Local agent tooling
+.atl/
+.codegraph/
+.worktrees/
+
 # Editors and OS
 .vscode/
 .idea/

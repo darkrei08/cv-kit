@@ -158,7 +158,7 @@ def test_init_creates_person_project_layout(tmp_path):
     assert (project / "cv_data.py").is_file()
     assert (project / "AGENTS.md").is_file()
     assert (project / "README.md").is_file()
-    assert (project / ".gitignore").read_text(encoding="utf-8") == "out/\n"
+    assert (project / ".gitignore").read_text(encoding="utf-8") == "out/\n__pycache__/\n*.py[cod]\n"
     assert (project / "assets").is_dir()
     assert (project / "research").is_dir()
     assert not (project / "assets" / ".gitkeep").exists()
