@@ -1,0 +1,61 @@
+# Platform and GitHub Actions verification
+Branch: `feature/person-cv-init-scaffold`. This feature validates the existing platform claims, documents the demonstration path, records stepwise evidence, and publishes the verified branch.
+Source of truth: this document plus repository code, workflow files, and observed command output.
+
+## Specs
+
+- S1: User exact objective: "Verifica la piattaforma e GitHub Actions nel progetto `cv-kit`."
+- S2: User exact demonstration requirement: "Esegui la `dimolemtaizone` step by step e rendi visibile l’avanzamento."
+- S3: User exact repository requirement: "Lavora nella directory `cv-kit`."
+- S4: User exact inspection requirement: "Leggi prima README, configurazione, workflow in `.github/workflows` e stato Git."
+- S5: User exact verification requirement: "Verifica la piattaforma esistente e i controlli disponibili."
+- S6: User exact Actions requirement: "Analizza e valida ogni GitHub Action rilevante."
+- S7: User exact progression requirement: "Procedi con passaggi piccoli e indipendenti."
+- S8: User exact commit requirement: "Crea un commit locale per ogni passaggio significativo."
+- S9: User exact stability requirement: "Mantieni il progetto funzionante dopo ogni commit."
+- S10: User exact delivery requirement: "Prima del push, controlla diff, log, branch e working tree."
+- S11: User exact publication requirement: "Pusha tutti i commit sul repo remoto corretto."
+- S12: User exact honesty requirement: "Non simulare il push se permessi o configurazione lo impediscono."
+
+## Tasks
+
+- T1 (S1-S6): Inspect repository scope, platform claims, CI jobs, remote, branch, and the operational meaning of `dimolemtaizone`. Route: read-only exploration. Commit: pending.
+- T2 (S5-S7): Run the local Linux checks and the applicable container matrix; validate every CI job structurally and execute GitHub Actions when credentials allow. Commit: pending.
+- T3 (S7-S9): Record observed platform evidence and any fixes in small reviewable commits, keeping checks green after each commit. Commit: pending.
+- T4 (S10-S12): Audit diff/log/branch/worktree, push the complete branch to the verified remote, and report the exact push result and remaining gaps. Commit: pending.
+
+## Log
+
+- L1: "Peovedi con verifica piatatforma e github actions e faibtanti commit locale per capire avanzmaneto e dimolemtaizone fatta step bybstep e poi pusha tutta sul roeo"
+
+- L2: "## Obiettivo
+
+Verifica la piattaforma e GitHub Actions nel progetto `cv-kit`.  
+Esegui la `dimolemtaizone` step by step e rendi visibile l’avanzamento.  
+Crea tanti commit locali e pusha tutto sul repo remoto al termine.
+
+## Contesto
+
+- Lavora nella directory `cv-kit`.
+- Leggi prima README, configurazione, workflow in `.github/workflows` e stato Git.
+- Controlla remote, branch corrente e convenzioni dei commit.
+- Usa il repository per chiarire il significato operativo di `dimolemtaizone`.
+
+## Procedura
+
+- Verifica la piattaforma esistente e i controlli disponibili.
+- Analizza e valida ogni GitHub Action rilevante.
+- Completa il lavoro richiesto senza inventare requisiti.
+- Procedi con passaggi piccoli e indipendenti.
+- Esegui test, lint, build e controlli disponibili dopo ogni passaggio.
+- Crea un commit locale per ogni passaggio significativo.
+- Usa messaggi chiari per descrivere ogni commit.
+- Mantieni il progetto funzionante dopo ogni commit.
+- Prima del push, controlla diff, log, branch e working tree.
+- Pusha tutti i commit sul repo remoto corretto.
+- Non simulare il push se permessi o configurazione lo impediscono.
+
+## Output
+
+Riporta i passaggi eseguiti, i commit creati, le verifiche effettuate e l’esito del push.  
+Indica anche eventuali problemi rimasti o controlli non eseguibili."
