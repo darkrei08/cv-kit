@@ -28,6 +28,8 @@ Source of truth: this document plus repository code, workflow files, and observe
 
 - L1: "Peovedi con verifica piatatforma e github actions e faibtanti commit locale per capire avanzmaneto e dimolemtaizone fatta step bybstep e poi pusha tutta sul roeo"
 
+- L4: Container matrix with repository copied to scratch and `.[dev]` passed for Debian 13, Ubuntu 24.04, Fedora 41, Arch base (Python 3.14), Alpine 3.21, and openSUSE Tumbleweed amd64 pinned to digest `sha256:a79854f3613ce1d56d78a0a7f6e6c538b643d61b9e262b7beb2e2737d7ba72c3`. The exact CI extras command `.[dev,qa,html]` passed on Debian 13, Ubuntu 24.04, and Fedora 41. Arch base exited 139 in native PyMuPDF/WeasyPrint rendering under Python 3.14; Alpine could not build PyMuPDF because the image lacks Python development headers; openSUSE Tumbleweed exited 139 inside WeasyPrint/Harfbuzz. These are recorded platform findings, not converted into unsupported claims.
+
 - L3: Local Linux verification passed on the host: `uv run python -m pytest -q` (89 passed), Ruff, compileall, targeted PII scans for `src` and `docs`, `cvkit doctor`, `examples/demo/build.py --no-pdf`, and the full `examples/demo/build.py` PDF/QA pipeline. Doctor reports LibreOffice, Java, Pandoc, Tesseract, Ghostscript, WeasyPrint, Pillow, and PyMuPDF available; Word and docx2pdf are unavailable as expected on Linux. The demo produced 10 files and all quality checks passed.
 
 - L2: "## Obiettivo
