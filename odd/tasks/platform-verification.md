@@ -21,8 +21,8 @@ Source of truth: this document plus repository code, workflow files, and observe
 
 - T1 (S1-S6): Inspect repository scope, platform claims, CI jobs, remote, branch, and the operational meaning of `dimolemtaizone`. Route: read-only exploration. Commit: `4c70abf`.
 - T2 (S5-S7): Run the local Linux checks and the applicable container matrix; validate every CI job structurally and execute GitHub Actions when credentials allow. Commits: `fd6fbe8`, `391c80d`, `51c8c3c`, `77e1d52`, `bf0c309`.
-- T3 (S7-S9): Record observed platform evidence and any fixes in small reviewable commits, keeping checks green after each commit. Commits: `4c70abf`, `fd6fbe8`, `391c80d`, `51c8c3c`, `77e1d52`, `bf0c309`.
-- T4 (S10-S12): Audit diff/log/branch/worktree, push the complete branch to the verified remote, and report the exact push result and remaining gaps. Commits: `51c8c3c`, `77e1d52`, `35ef9e6`, `bf0c309`, final evidence commit pending.
+- T3 (S7-S9): Record observed platform evidence and any fixes in small reviewable commits, keeping checks green after each commit. Commits: `4c70abf`, `fd6fbe8`, `391c80d`, `51c8c3c`, `77e1d52`, `bf0c309`, `ad504ed`.
+- T4 (S10-S12): Audit diff/log/branch/worktree, push the complete branch to the verified remote, and report the exact push result and remaining gaps. Commits: `51c8c3c`, `77e1d52`, `35ef9e6`, `bf0c309`, `ad504ed`.
 
 ## Log
 
