@@ -156,6 +156,12 @@ sudo pacman -S pango cairo
 brew install pango libffi
 ```
 
+The Python extra does not install the native Pango/GObject libraries. On a machine
+where they are missing, `cvkit doctor` reports WeasyPrint as unavailable and the
+HTML-dependent tests are skipped; the DOCX/PDF LibreOffice route remains separate.
+Install the native libraries first when the HTML-to-PDF route is required, following
+WeasyPrint's platform-specific installation instructions.
+
 ### Timeline diagrams
 
 ```bash

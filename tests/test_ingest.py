@@ -7,6 +7,7 @@ import pytest
 from docx import Document
 from test_build import make_cv
 
+from cvkit.exporters import weasyprint_available
 from cvkit.ingest import (
     DocumentReadError,
     UpdateError,
@@ -189,7 +190,8 @@ def test_invalid_suggestions_json_is_reported_clearly(tmp_path):
 
 
 def test_update_project_writes_layers_and_pdf(tmp_path):
-    pytest.importorskip("weasyprint")
+    if not weasyprint_available():
+        pytest.skip("WeasyPrint native libraries are unavailable")
     cv = make_cv(tmp_path)
     source = _write(tmp_path / "source.md", "maria@example.com\nEsperienza 2020")
 

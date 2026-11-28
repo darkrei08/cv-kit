@@ -12,6 +12,8 @@ from pathlib import Path
 
 import pytest
 
+from cvkit.exporters import weasyprint_available
+
 
 def run(*args: str, cwd: Path | None = None,
         input_text: str | None = None) -> subprocess.CompletedProcess:
@@ -55,7 +57,8 @@ def test_conversion_help_lists_pdf_normalization():
 
 
 def test_update_analyzes_sources_and_creates_pdf_without_editing_source(tmp_path):
-    pytest.importorskip("weasyprint")
+    if not weasyprint_available():
+        pytest.skip("WeasyPrint native libraries are unavailable")
     project = tmp_path / "person"
     assert run("-m", "cvkit", "init", str(project)).returncode == 0
     source = tmp_path / "history.txt"
@@ -87,7 +90,8 @@ def test_update_rejects_unsupported_documents(tmp_path):
 
 
 def test_update_apply_uses_only_accepted_suggestions(tmp_path):
-    pytest.importorskip("weasyprint")
+    if not weasyprint_available():
+        pytest.skip("WeasyPrint native libraries are unavailable")
     project = tmp_path / "person"
     assert run("-m", "cvkit", "init", str(project)).returncode == 0
     source = tmp_path / "history.txt"
