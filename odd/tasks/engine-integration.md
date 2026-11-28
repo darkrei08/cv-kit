@@ -15,10 +15,10 @@ Source of truth: this document plus the repository code; generated engine binari
 
 ## Tasks
 
-- T1 (S1-S3): Record system/Python dependencies and install only verified local packages. Route: apt/uv/CI/docs. Commit: `c97058d` plus documentation slice.
+- T1 (S1-S3): Record system/Python dependencies and install only verified local packages. Route: apt/uv/CI/docs. Commits: `c97058d`, `f2bac05`.
 - T2 (S4-S6): Extend engine discovery and doctor reporting through the existing executable/import abstraction. Commit: `c97058d`.
 - T3 (S4-S6): Integrate external document extraction, OCR fallback, and optional PDF normalization without changing default routes. Commit: `c97058d`.
-- T4 (S4-S8): Add representative tests, update docs/CI, run platform-appropriate checks, and record limitations. Commit: pending documentation slice.
+- T4 (S4-S8): Add representative tests, update docs/CI, run platform-appropriate checks, and record limitations. Commit: `c97058d`, `f2bac05`.
 
 ## Log
 
