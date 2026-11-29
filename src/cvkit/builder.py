@@ -116,13 +116,10 @@ def _clip(text: str, limit: int) -> str:
     return cut.rstrip(" ,;")
 
 
-def build_master(cv: CV, path: str | Path, *, parts=PART_ORDER, include_notes: bool = True,
-                 timeline_png: str | None = None, title: str | None = None,
-                 author: str | None = None, findings=None,
-                 translations: dict[str, CV] | None = None) -> Path:
-    """One file with every part, each starting on a new page."""
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
+def _master_document(cv: CV, *, parts=PART_ORDER, include_notes: bool = True,
+                     timeline_png: str | None = None, title: str | None = None,
+                     author: str | None = None, findings=None,
+                     translations: dict[str, CV] | None = None):
     doc = new_document(make_preset("designed"))
     set_metadata(doc, title or f"Fascicolo curriculum vitae – {cv.contact.name}",
                  author or cv.contact.name, cv.keywords)
@@ -146,6 +143,19 @@ def build_master(cv: CV, path: str | Path, *, parts=PART_ORDER, include_notes: b
         else:
             builders[part](doc, cv, make_preset(PART_PRESETS[part]))
         first = False
+    return doc
+
+
+def build_master(cv: CV, path: str | Path, *, parts=PART_ORDER, include_notes: bool = True,
+                 timeline_png: str | None = None, title: str | None = None,
+                 author: str | None = None, findings=None,
+                 translations: dict[str, CV] | None = None) -> Path:
+    """One file with every part, each starting on a new page."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    doc = _master_document(cv, parts=parts, include_notes=include_notes,
+                           timeline_png=timeline_png, title=title, author=author,
+                           findings=findings, translations=translations)
     doc.save(str(path))
     return path
 
@@ -231,7 +241,7 @@ def build_all(cv: CV, out_dir: str | Path, *, translations: dict[str, CV] | None
               timeline_png: str | None = None, plan: dict | None = None,
               exports: tuple[str, ...] = ("docx", "pdf"), findings=None,
               backend: str = "auto", prefix: str | None = None,
-              asset_dir: str | Path | None = None) -> BuildResult:
+              asset_dir: str | Path | None = None, normalize_pdf: bool = False) -> BuildResult:
     """Produce every file a job search needs, and report what was written.
 
     ``translations`` maps a language code to a fully translated CV; each one becomes
@@ -250,18 +260,23 @@ def build_all(cv: CV, out_dir: str | Path, *, translations: dict[str, CV] | None
         for document in (translations or {}).values():
             resolve_assets(document, asset_dir)
 
-    # The master, with and without the reserved notes.
-    master = build_master(cv, out_dir / f"{stem}_CV_Master.docx",
-                          timeline_png=timeline_png, findings=findings,
-                          translations=translations)
+    # Build the shared body once; the fascicolo is the same document before notes.
+    master = out_dir / f"{stem}_CV_Master.docx"
+    fascicolo = out_dir / f"{stem}_CV_Fascicolo.docx"
+    master_doc = _master_document(cv, parts=PART_ORDER[:-1], include_notes=False,
+                                  timeline_png=timeline_png, findings=findings,
+                                  translations=translations)
+    fascicolo.parent.mkdir(parents=True, exist_ok=True)
+    master_doc.save(str(fascicolo))
     result.add("master", master)
-    fascicolo = build_master(cv, out_dir / f"{stem}_CV_Fascicolo.docx",
-                             include_notes=False, timeline_png=timeline_png,
-                             translations=translations)
     result.add("fascicolo.docx", fascicolo)
+    page_break(master_doc)
+    build_notes(master_doc, cv, make_preset("designed"), findings)
+    master_doc.save(str(master))
     if "pdf" in exports:
         try:
-            result.add("fascicolo", export_pdf(fascicolo, backend=backend))
+            result.add("fascicolo", export_pdf(fascicolo, backend=backend,
+                                                normalize=normalize_pdf))
         except RuntimeError as exc:
             result.notes.append(f"PDF export unavailable: {exc}")
 
@@ -275,7 +290,8 @@ def build_all(cv: CV, out_dir: str | Path, *, translations: dict[str, CV] | None
             continue
         if "pdf" in spec["export"] and "pdf" in exports:
             try:
-                result.add(part, export_pdf(docx_path, backend=backend))
+                result.add(part, export_pdf(docx_path, backend=backend,
+                                             normalize=normalize_pdf))
             except RuntimeError as exc:
                 result.notes.append(f"{part}: PDF export failed ({exc})")
         if "txt" in spec["export"]:
@@ -288,7 +304,8 @@ def build_all(cv: CV, out_dir: str | Path, *, translations: dict[str, CV] | None
             result.add(f"ats_{lang}.docx", path)
             if "pdf" in exports:
                 try:
-                    result.add(f"ats_{lang}", export_pdf(path, backend=backend))
+                    result.add(f"ats_{lang}", export_pdf(path, backend=backend,
+                                                          normalize=normalize_pdf))
                 except RuntimeError as exc:
                     result.notes.append(f"ats_{lang}: PDF export failed ({exc})")
     return result

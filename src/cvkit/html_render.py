@@ -47,6 +47,23 @@ def _profile_block(cv: CV) -> str:
             f"<div class=\"profile\"><p>{escape(cv.profile)}</p></div>")
 
 
+def _personal_block(cv: CV) -> str:
+    if not cv.contact.personal:
+        return ""
+    pairs = list(cv.contact.personal.items())
+    rows = []
+    for index in range(0, len(pairs), 2):
+        current = pairs[index:index + 2]
+        cells = []
+        for label, value in current:
+            cells.extend((f"<th>{escape(label)}</th>", f"<td>{escape(value)}</td>"))
+        if len(current) == 1:
+            cells.extend(("<th></th>", "<td></td>"))
+        rows.append(f"<tr>{''.join(cells)}</tr>")
+    return (f"<h2>{escape(cv.label('personal'))}</h2>"
+            f'<table class="facts"><tbody>{"".join(rows)}</tbody></table>')
+
+
 def _experience_block(cv: CV) -> str:
     if not cv.experience:
         return ""
@@ -77,21 +94,30 @@ def _education_block(cv: CV) -> str:
     return f"<h2>{escape(cv.label('education'))}</h2><ul>{''.join(items)}</ul>"
 
 
+def _technical_skills_block(cv: CV) -> str:
+    if not cv.skills:
+        return ""
+    items = []
+    for group in cv.skills:
+        items.append(f"<li><span class=\"lead\">{escape(group.label)}</span>"
+                     f" – {escape(group.text)}</li>")
+    if cv.keywords:
+        items.append(f"<li><span class=\"lead\">{escape(cv.label('keywords'))}</span>"
+                     f" – {escape(cv.keywords)}</li>")
+    return (f'<div class="keep-together">'
+            f"<h2>{escape(cv.label('skills'))}</h2><ul>{''.join(items)}</ul></div>")
+
+
+def _personal_skills_block(cv: CV) -> str:
+    if not cv.personal_skills:
+        return ""
+    return (f'<div class="keep-together">'
+            f"<h2>{escape(cv.label('personal_skills'))}</h2>"
+            f"{_ul(cv.personal_skills)}</div>")
+
+
 def _skills_block(cv: CV) -> str:
-    out = []
-    if cv.skills:
-        items = []
-        for group in cv.skills:
-            items.append(f"<li><span class=\"lead\">{escape(group.label)}</span>"
-                         f" – {escape(group.text)}</li>")
-        if cv.keywords:
-            items.append(f"<li><span class=\"lead\">{escape(cv.label('keywords'))}</span>"
-                         f" – {escape(cv.keywords)}</li>")
-        out.append(f"<h2>{escape(cv.label('skills'))}</h2><ul>{''.join(items)}</ul>")
-    if cv.personal_skills:
-        out.append(f"<h2>{escape(cv.label('personal_skills'))}</h2>"
-                   + _ul(cv.personal_skills))
-    return "".join(out)
+    return _technical_skills_block(cv) + _personal_skills_block(cv)
 
 
 def _licences_block(cv: CV) -> str:
@@ -101,6 +127,33 @@ def _licences_block(cv: CV) -> str:
     if cv.licence_note:
         out.append(f"<p class=\"small\">{escape(cv.licence_note)}</p>")
     return "".join(out)
+
+
+def _languages_block(cv: CV) -> str:
+    if not cv.languages:
+        return ""
+    return (f"<h2>{escape(cv.label('languages'))}</h2>"
+            + _ul([(x.name, x.level) for x in cv.languages], lead=True))
+
+
+def _availability_block(cv: CV) -> str:
+    if not cv.availability:
+        return ""
+    return f"<h2>{escape(cv.label('availability'))}</h2>" + _ul(cv.availability)
+
+
+def _designed_tail(cv: CV) -> str:
+    left = _technical_skills_block(cv) + _licences_block(cv)
+    right = (_education_block(cv) + _personal_skills_block(cv)
+             + _languages_block(cv) + _availability_block(cv))
+    if not left and not right:
+        return ""
+    if not left:
+        return f'<div class="designed-tail"><div class="tail-column">{right}</div></div>'
+    if not right:
+        return f'<div class="designed-tail"><div class="tail-column">{left}</div></div>'
+    return (f'<div class="designed-tail"><div class="tail-column">{left}</div>'
+            f'<div class="tail-column">{right}</div></div>')
 
 
 def render_html(cv: CV, path: str | Path, *, designed: bool = False,
@@ -115,8 +168,8 @@ def render_html(cv: CV, path: str | Path, *, designed: bool = False,
     headline = f"<p class=\"headline\">{escape(contact.headline)}</p>" if contact.headline else ""
     subheadline = (f"<p class=\"subheadline\">{escape(contact.subheadline)}</p>"
                    if contact.subheadline else "")
-    contact_line = " · ".join(x for x in (contact.location, contact.phone,
-                                          contact.email) if x)
+    location = contact.address if designed and contact.address else contact.location
+    contact_line = " · ".join(x for x in (location, contact.phone, contact.email) if x)
     notice = cv.privacy_notice or cv.label("gdpr")
     footer = (f"<p class=\"small notice\">{escape(notice)}</p>" if notice else "")
 
@@ -128,16 +181,15 @@ def render_html(cv: CV, path: str | Path, *, designed: bool = False,
         "{{NAME}}": escape(contact.name),
         "{{HEADLINE}}": headline + subheadline,
         "{{CONTACT}}": f"<p class=\"contact\">{escape(contact_line)}</p>",
+        "{{PERSONAL}}": _personal_block(cv) if designed else "",
         "{{PROFILE}}": _profile_block(cv),
         "{{EXPERIENCE}}": _experience_block(cv),
-        "{{EDUCATION}}": _education_block(cv),
-        "{{SKILLS}}": _skills_block(cv),
-        "{{LICENCES}}": _licences_block(cv),
-        "{{LANGUAGES}}": (f"<h2>{escape(cv.label('languages'))}</h2>"
-                          + _ul([(x.name, x.level) for x in cv.languages],
-                                lead=True) if cv.languages else ""),
-        "{{AVAILABILITY}}": (f"<h2>{escape(cv.label('availability'))}</h2>"
-                             + _ul(cv.availability) if cv.availability else ""),
+        "{{EDUCATION}}": "" if designed else _education_block(cv),
+        "{{TAIL}}": _designed_tail(cv) if designed else "",
+        "{{SKILLS}}": "" if designed else _skills_block(cv),
+        "{{LICENCES}}": "" if designed else _licences_block(cv),
+        "{{LANGUAGES}}": "" if designed else _languages_block(cv),
+        "{{AVAILABILITY}}": "" if designed else _availability_block(cv),
         "{{FOOTER}}": footer,
     }.items():
         html = html.replace(token, value)
@@ -145,10 +197,18 @@ def render_html(cv: CV, path: str | Path, *, designed: bool = False,
     return path
 
 
-def html_to_pdf(html_path: str | Path, pdf_path: str | Path | None = None) -> Path:
+def html_to_pdf(html_path: str | Path, pdf_path: str | Path | None = None,
+                normalize: bool = False) -> Path:
     """Convert an HTML file to PDF with WeasyPrint."""
     html_path = Path(html_path)
     pdf_path = Path(pdf_path) if pdf_path else html_path.with_suffix(".pdf")
+    if normalize:
+        from .exporters import find_ghostscript
+
+        if not find_ghostscript():
+            raise RuntimeError(
+                "Ghostscript is not installed; install ghostscript before using PDF normalization"
+            )
     try:
         from weasyprint import HTML
     except Exception as exc:  # pragma: no cover - depends on the machine
@@ -162,4 +222,8 @@ def html_to_pdf(html_path: str | Path, pdf_path: str | Path | None = None) -> Pa
             f"(import error: {exc})"
         ) from exc
     HTML(filename=str(html_path)).write_pdf(str(pdf_path))
+    if normalize:
+        from .exporters import normalize_pdf
+
+        normalize_pdf(pdf_path)
     return pdf_path

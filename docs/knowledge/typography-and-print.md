@@ -1,6 +1,6 @@
 # Typography and print
 
-This document justifies the numbers in `src/cvkit/theme.py`: type sizes, leading, spacing, margins, palette and photo geometry, for anyone about to change one. Sources are linked inline; values that are this repository's own choice, or that the brief behind these documents recorded as unverified, are labelled as such. WCAG addresses web content, so its figures serve here as thresholds, not as a claim of conformance.
+This document justifies the numbers in `src/cvkit/theme.py`: type sizes, leading, spacing, margins, palette and photo geometry, for anyone about to change one. Sources are linked inline; values that are this repository's own choice, or that the brief behind these documents recorded as unverified, are labelled as such. WCAG addresses web content. WCAG2ICT is a bridge for applying selected WCAG 2.2 guidance to non-web documents, but it is not a blanket paper-CV conformance claim ([W3C WCAG2ICT](https://www.w3.org/TR/wcag2ict-22/)).
 
 ## Type scale
 
@@ -21,13 +21,13 @@ From `theme.py` (`TypeScale`, lines 88–106); the HTML sheet mirrors the same v
 | Section spacing | 4 pt before, 2 pt after | 6 / 3 pt | repository choice |
 | Entry spacing | 3 pt before, 2 pt after | 3 / 2 pt | repository choice |
 
-- Floor: 9.5 pt for anything a reader must read, 8.5 pt for notices. Large print begins at 14 pt [https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum], so a 10 pt CV is not large print.
+- Floor: ATS body text is 10 pt and designed body text is 9.2 pt; 8.5 pt is reserved for notices. WCAG defines large-scale text as at least 18 pt, or 14 pt when bold [https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum], so a 10 pt CV is not large print.
 - WCAG 1.4.8 (AAA) asks only for a *mechanism* at 1.5 line spacing and 1.5 times paragraph spacing [https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html]; nothing here is set at 1.5, deliberately.
 
 ## Fonts
 
 - ATS is Arial (`theme.py`, lines 32–33). A neutral sans-serif is the safe default because the risks are substitution and low-resolution printing, not style. The UK National Careers Service advises "a clear font like Arial, Times New Roman or Calibri in size 11 or bigger" [https://nationalcareers.service.gov.uk/careers-advice/cv-sections].
-- Arial is missing from some Linux systems; metric-compatible substitutes such as Liberation Sans keep its glyph advances, so pagination survives [https://wiki.archlinux.org/title/Metric-compatible_fonts]. The sheet also lists Helvetica and a generic sans-serif (`cv-ats.css`, line 14). Designed uses Calibri with Georgia headings (`theme.py`, lines 40–50) and is never parsed.
+- Arial is missing from some Linux systems; metric-compatible substitutes such as Liberation Sans aim to match Arial's metrics, so pagination is more stable, not guaranteed identical ([Liberation fonts](https://github.com/liberationfonts/liberation-fonts), [ArchWiki](https://wiki.archlinux.org/title/Metric-compatible_fonts)). The sheet also lists Helvetica and a generic sans-serif (`cv-ats.css`, line 14). Designed uses Calibri with Georgia headings (`theme.py`, lines 40–50) and is never parsed.
 
 ## Page, measure, alignment
 
@@ -39,19 +39,19 @@ From `theme.py` (`TypeScale`, lines 88–106); the HTML sheet mirrors the same v
 
 - Left-aligned, never justified: "never justify: rivers of white space in a narrow column" (`cv-ats.css`, lines 88–91); WCAG lists justification as failure pattern F88 [https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html].
 - Measure: 178 mm is 504.6 pt and Arial averages about 0.5 em per character, so a 10 pt body gives roughly 100 characters per line. Arithmetic on the font's average advance, not a measurement.
-- WCAG's target is no more than 80 characters [https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html]: about 12.6 pt body here, or margins near 34 mm at 10 pt. The brief's 25/30 mm margins reach about 88. This kit accepts about 100, because a CV is bulleted fragments and Designed is the reading copy.
+- WCAG 1.4.8 gives no more than 80 characters as a maximum for a web presentation [https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html]. This kit accepts about 100 characters in some dense bullet fragments as a `PROJECT RULE`; measure the actual PDF and preserve scanning ease rather than treating the number as a universal print limit.
 
 ## Two pages versus readable type
 
 - Two A4 pages is the convention for portal CVs and the maximum this kit asserts, not a legal rule.
-- The brief's 11 pt at 1.15 leading with 20–30 mm margins costs roughly 25% more height per page (12.65 pt per line against 11.0 pt, plus about 10% more lines) and about 20% less usable area (155 × 257 mm against 178 × 269 mm) — roughly three pages for the same career. Arithmetic on those values, not a measurement.
-- Resolution: two pages, a 10 pt body and 14–16 mm margins, with a code comment committing never to drop body text below 9.5 pt (`theme.py`, lines 76–77). The cost, plainly: 10 pt is below the brief's 11 pt and below the UK's "size 11 or bigger", so a size-mandated build must override it, and a reader who needs larger type is served by the plain-text export rather than the PDF.
+- The brief's 11 pt at 1.15 leading with 20–30 mm margins gives about 15% more line height (12.65 pt against 11.0 pt), about 15% fewer characters per line from the narrower width, roughly 32% more text area for the same content, and about 17% less usable page area (155 × 257 mm against 178 × 269 mm). This is arithmetic on the stated values, not a pagination measurement.
+- Resolution: two pages, a 10 pt ATS body, a 9.2 pt designed body, and 14–16 mm margins. These are current `PROJECT RULE`s, not accessibility conformance thresholds. The cost, plainly: 10 pt is below the brief's 11 pt and below the UK's "size 11 or bigger", so a size-mandated build must override it, and a reader who needs larger type is served by the plain-text export rather than the PDF.
 
 ## Colour
 
 ATS is black, white and grey: colour does not break parsers — tables, text boxes and images do (`theme.py`, lines 8–10) — but the file is usually printed in black and white. Designed may use navy and teal.
 
-- Never carry information by colour alone: WCAG 1.4.1 requires another visual means [https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html], and a hue change counts as a distinction only with 3:1 luminance contrast or more. A low-contrast rule may exist as decoration only: WCAG 1.4.11 applies 3:1 to graphics "required to understand the content" [https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html].
+- Never carry information by colour alone: WCAG 1.4.1 requires another visual means [https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html]. A 3:1 contrast can make that additional distinction more perceivable, but it is not the only permitted method. A low-contrast rule may exist as decoration only: WCAG 1.4.11 applies 3:1 to graphics "required to understand the content" [https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html].
 - Greyscale-print every variant before sending it.
 
 | Pair, hex from `theme.py` | Ratio |
@@ -70,7 +70,7 @@ Ratios use the WCAG relative-luminance formula. Greyscale keeps luminance and di
 
 ## Print production
 
-300 ppi at final size is the prepress standard for an image held in the hand [https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/resolution-specs-for-printing-images.html]; the unit is pixels per inch of the placed image, not printer dots per inch [https://www.whitewall.com/uk/magazine/guides/digital-image/image-quality-requirements-for-printing].
+Adobe describes 300 ppi at final size as an industry standard for high-quality prints, while also noting that lower resolutions can be sufficient for some inkjet use [https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/resolution-specs-for-printing-images.html]. The unit is pixels per inch of the placed image, not printer dots per inch [https://www.whitewall.com/uk/magazine/guides/digital-image/image-quality-requirements-for-printing]; treat 300 ppi as a practical image target, not a universal prepress law.
 
 | Printed width | Pixels needed at 300 ppi | 413 × 531 px file gives |
 |---|---|---|
@@ -78,7 +78,7 @@ Ratios use the WCAG relative-luminance formula. Greyscale keeps luminance and di
 | 35 mm | 413 px | 300 ppi |
 | 40 mm | 472 px | 262 ppi |
 
-- 35 × 45 mm is the travel-document proportion: ICAO Doc 9303 Part 3, "Submitted portraits should be 45.0 mm x 35.0 mm" [https://www.icao.int/sites/default/files/publications/DocSeries/9303_p3_cons_en.pdf]. Italy's passport sheet allows 35–40 mm width, face 70–80% of the frame [https://www.poliziadistato.it/statics/10/fotografia_passaporto_web.pdf], so 35 mm is a convention, not one legal number.
+- 35 × 45 mm is a common travel-document proportion: ICAO Doc 9303 says submitted portraits "should be 45.0 mm x 35.0 mm" and separately gives a minimum width of 35 mm [https://www.icao.int/sites/default/files/publications/DocSeries/9303_p3_cons_en.pdf]. The Italian passport sheet's 35–40 mm width and 70–80% face guidance is retained as `UNVERIFIED` here because the PDF was not machine-readable in this review [https://www.poliziadistato.it/statics/10/fotografia_passaporto_web.pdf].
 - `prepare_photo` crops to that ratio at 413 × 531 px, upscales with Lanczos, sharpens and writes 300 dpi (`docx_kit.py`, lines 308–330). Enlargement creates no detail.
 - Why 24 mm is acceptable and 40 mm is not: at 24 mm the file is oversampled at 437 ppi, so interpolation is invisible; at 40 mm it lands at 262 ppi, below the standard, and the widening is what the reader sees. The Designed header reserves 38 mm and prints min(24 mm, column − 4 mm) (`variants.py`, lines 422–431), not the "30–35 mm wide" of its own docstring (`docx_kit.py`, lines 312–313).
 - RGB versus CMYK: keep RGB, convert only when an offset shop names a press condition, because paper is subtractive and the gamuts differ [https://www.hp.com/us-en/tech-takes/printing/comparison/print-basics-rgb-vs-cmyk.html] [https://www.fespa.com/en/news-media/are-there-advantages-using-an-rgb-workflow-over-an-cmyk-workflow/]. ATS has nothing to convert, and Designed loses no meaning in greyscale, which is why that check matters more than the conversion.
@@ -89,12 +89,13 @@ Ratios use the WCAG relative-luminance formula. Greyscale keeps luminance and di
 ## PDF specifics
 
 - Real text layer always: a scanned or vector-outlined PDF fails every parser, and `qa.py` errors below 400 extractable characters (`qa.py`, lines 144–147).
-- Embedded fonts: required by PDF/A [https://pdfa.org/resource/iso-19005-1-pdf-a-1/ returned HTTP 403 to automated fetching] and needed in practice, because a file naming Arial without embedding it is re-laid-out with a substitute, so the page count holds only while that substitution is metric-exact.
-- Metadata: set Title and Author (`builder.py`, lines 87–104), since Word otherwise names the generator as author and leaves the title empty. Strip unintended DOCX author and company fields with the Document Inspector [https://support.microsoft.com/en-gb/office/inspect-document-b0088a7a-d482-4b87-b762-7c94c7c71e23]; a stale employer there discloses what the body withholds.
-- PDF/A only on request: -1b is Level B (visual reproduction, embedded fonts, device-independent colour), -2u adds Unicode mappings, -1a and -2a add tagging [https://pdfa.org/resource/iso-19005-pdfa/]. No ATS source requires PDF/A, and -1b without Unicode mappings can extract worse than a plain PDF. Platform caps are 5 MB (Indeed) and 2 MB (LinkedIn).
+- Embedded fonts: required for a valid PDF/A file according to the PDF Association FAQ [https://pdfa.org/pdfa-faq/]. Embedding also reduces layout drift when a viewer lacks the named font, but it does not guarantee ATS extraction.
+- Metadata: set Title and Author (`builder.py`, lines 87–104). Strip unintended DOCX author and company fields with Microsoft's current accessibility and inspection guidance [https://support.microsoft.com/en-us/accessibility/word/make-your-word-documents-accessible-to-people-with-disabilities]; a stale employer in metadata can disclose what the body withholds. The exact default metadata behavior must be measured per export, not assumed.
+- PDF/A only on request: it is an archival family for reliable reproduction, not an ATS requirement. PDF/A-1b, PDF/A-2u, PDF/A-1a, PDF/A-2a, later PDF/A-3 and PDF/A-4 profiles answer different archival/accessibility questions [https://pdfa.org/resource/iso-19005-pdfa/]. No ATS source checked here requires PDF/A, tagged PDF or PDF/UA. LinkedIn recommends under 2 MB [https://www.linkedin.com/help/linkedin/answer/a510363]; Indeed's upload ceiling remains `UNVERIFIED`.
 
 ## Accessibility
 
 - Contrast: 4.5:1 for normal text, 3:1 for large text, meaning at least 18 pt or 14 pt bold [https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum].
 - Resize: 200% without loss of content [https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html]; a fixed-layout PDF zooms as a whole and the HTML export scales with the browser, so verify reflow.
-- Never rely on colour alone [https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html], containers a parser cannot see, headers or footers (parsers and screen readers skip them; Microsoft says not to put important information there [https://support.microsoft.com/en-us/office/make-your-word-documents-accessible-to-people-with-disabilities-d9bf3683-87ac-47ea-b91a-78dcacb3c66d]), images of text or icon-font glyphs, or layout tables. ATS enforces the structural half (`model.py`, lines 179–183; `qa.py`, lines 82–96), and any image reaching HTML or a tagged PDF needs alt text.
+- Never rely on colour alone [https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html], containers a parser cannot see, images of text or icon-font glyphs, or layout tables. Greenhouse documents headers and footers as a parser risk, while Microsoft says screen readers do not scan them; keep important content in the body for both reasons ([Greenhouse](https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse), [Microsoft accessibility](https://support.microsoft.com/en-us/accessibility/word/make-your-word-documents-accessible-to-people-with-disabilities)). ATS enforces the structural half (`model.py`, lines 179–183; `qa.py`, lines 82–96).
+- Tagged PDF and PDF/UA are separate accessibility concerns from ATS parsing. PDF/UA-1 is ISO 14289-1:2014 and PDF/UA-2 is ISO 14289-2:2024; the PDF Association notes that conformance does not by itself guarantee accessibility and does not cover colour or contrast ([PDF/UA](https://pdfa.org/resource/iso-14289-pdfua/)). Any image reaching HTML or a tagged PDF needs meaningful alt text.

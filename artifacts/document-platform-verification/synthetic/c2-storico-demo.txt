@@ -1,0 +1,18 @@
+PERCORSO LAVORATORE / C2 STORICO - DOCUMENTO SINTETICO DI TEST
+Nessun dato reale - Documento dimostrativo non valido
+
+Titolare: PERSONA DEMO
+Codice fiscale: DEMO00X00X000X
+Centro per l'impiego: CPI DEMO BOLOGNA
+Data estrazione: 30/06/2025
+
+RAPPORTI DI LAVORO COMUNICATI
+
+Dal 01/01/2001 al 31/08/2005 | Laboratorio Demo | Apprendista elettricista | Bologna (BO) | Tempo determinato/apprendistato | Full time
+Dal 01/09/2005 al 28/02/2013 | Impianti Demo S.n.c. | Elettricista installatrice | Modena (MO) | Tempo determinato | Full time
+Dal 01/03/2013 al 30/06/2025 | Azienda Demo Manifattura S.r.l. | Manutentrice elettrica e responsabile di linea | Bologna (BO) | Tempo indeterminato | Full time
+
+DATI DA VERIFICARE
+- Motivo di cessazione: non presente nel C2 sintetico.
+- Mansioni dettagliate: verificare con contratto, attestazioni e referenze.
+- Periodi sovrapposti o assenze: non presenti in questo fixture.

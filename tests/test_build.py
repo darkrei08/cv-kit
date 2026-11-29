@@ -80,6 +80,14 @@ def test_the_designed_variant_uses_photo_and_signature(tmp_path):
     assert len(document.tables) > 0
 
 
+def test_the_designed_tail_rows_do_not_split(tmp_path):
+    cv = make_cv(tmp_path)
+    path = build_single(cv, "designed", tmp_path / "designed.docx")
+    document = Document(str(path))
+    assert any("w:cantSplit" in row._tr.xml
+               for table in document.tables for row in table.rows)
+
+
 def test_build_all_writes_the_expected_files_without_pdf(tmp_path):
     cv = make_cv(tmp_path)
     result = build_all(cv, tmp_path / "out", exports=("docx",))
@@ -88,6 +96,19 @@ def test_build_all_writes_the_expected_files_without_pdf(tmp_path):
     assert any(n.endswith("CV_Fascicolo.docx") for n in names)
     assert any("ATS" in n and n.endswith(".docx") for n in names)
     assert any("DESIGNED" in n for n in names)
+
+
+def test_build_all_keeps_notes_only_in_the_master(tmp_path):
+    cv = make_cv(tmp_path)
+    result = build_all(cv, tmp_path / "out", exports=("docx",))
+
+    master = Document(str(next(path for path in result.files.values() if "Master" in path.name)))
+    fascicolo = Document(str(next(path for path in result.files.values() if "Fascicolo" in path.name)))
+
+    master_text = "\n".join(paragraph.text for paragraph in master.paragraphs)
+    fascicolo_text = "\n".join(paragraph.text for paragraph in fascicolo.paragraphs)
+    assert "Note di verifica" in master_text
+    assert "Note di verifica" not in fascicolo_text
 
 
 def test_build_all_adds_a_translated_ats_file(tmp_path):

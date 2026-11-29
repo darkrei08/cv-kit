@@ -12,7 +12,7 @@ This is the Italian lane of cv-kit's research base: the section order and names 
 | Public sector | Compile the CV in the portal; the bando wins | [https://www.inpa.gov.it/faq-domande-e-risposte/] |
 | Incentives | Never on the CV | The benefit is the employer's and rests on facts the candidate does not hold [https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=26A03291&art.dataPubblicazioneGazzetta=2026-06-27&art.flagTipoArticolo=0&art.idArticolo=3&art.idGruppo=1&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1] |
 | Length | 2 pages | Convention, not law — UNVERIFIED |
-| Before export | Real text layer; no scan, no vector outlines | [https://support.indeed.com/hc/en-gb/articles/4408783727629-Uploading-a-CV-file-to-your-profile] |
+| Before export | Real text layer; no scan, no vector outlines | [Indeed CV upload guidance](https://www.indeed.com/career-advice/resumes-cover-letters/how-to-upload-resume-to-indeed) |
 
 ## 1. Section order and names
 
@@ -27,7 +27,7 @@ Working order. The exhaustive sequence is this project's convention; no primary 
 | 5 | Competenze e certificazioni | 10–14 plain-text keywords; licences with status and expiry |
 | 6 | Lingue | "Italiano — madrelingua"; CEFR levels only with evidence |
 
-What *is* sourced is the principle behind the order: the document is read top to bottom, each section must be immediately identifiable from its heading, and contact/identity, experience with dates-employer-duties, and education/certifications are the recognised blocks [https://it.indeed.com/guida-alla-carriera/cv-lettere-presentazione/software-ats-cv]. Layout follows parsing: no tables, columns, sidebars, headers, footers, images, icons or logos carrying important content; no scanned or photographed CV; no two-column layout [https://support.indeed.com/hc/en-gb/articles/4408783727629-Uploading-a-CV-file-to-your-profile].
+What *is* sourced is the principle behind the order: the document is read top to bottom, each section must be immediately identifiable from its heading, and contact/identity, experience with dates-employer-duties, and education/certifications are the recognised blocks [https://it.indeed.com/guida-alla-carriera/cv-lettere-presentazione/software-ats-cv]. Layout follows parsing: no tables, columns, sidebars, headers, footers, images, icons or logos carrying important content; no scanned or photographed CV; no two-column layout [https://www.indeed.com/career-advice/resumes-cover-letters/how-to-upload-resume-to-indeed].
 
 ## 2. What to omit, and why
 
@@ -35,8 +35,8 @@ What *is* sourced is the principle behind the order: the document is read top to
 |---|---|---|
 | Birth date, age | Omit | Equal treatment covers access to employment including selection criteria and hiring conditions, and age is a protected ground [https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-07-09;216~art3] |
 | Nationality | Omit | The same article lists nationalità among the protected grounds [https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-07-09;216~art3] |
-| Health, disability | Omit unless legally required or an accommodation is requested | Article 9 GDPR special category; the supervisory authority's provisions cover job candidates including CVs sent spontaneously [https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9124510] |
-| Photo | Omit from the standard CV; a photo version only for a confirmed front-of-house case | No Italian statute located requiring or banning it — UNVERIFIED. It discloses protected characteristics [https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-07-09;216~art3] and degrades parsing [https://support.indeed.com/hc/en-gb/articles/4408783727629-Uploading-a-CV-file-to-your-profile] |
+| Health, disability | Omit from the standard CV unless a specific legal process or an accommodation request makes disclosure necessary; never infer it from documents | Article 9 GDPR special-category boundary. The Garante act previously linked here does not, on verification, establish the broader claim about all candidate CVs; use the GDPR and a process-specific notice instead |
+| Photo | Omit from the standard CV; a photo version only for a confirmed front-of-house case | No Italian statute located requiring or banning it — UNVERIFIED. It discloses protected characteristics [https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-07-09;216~art3] and can degrade parsing when the photo carries text or image-based styling [https://www.indeed.com/career-advice/resumes-cover-letters/how-to-upload-resume-to-indeed] |
 | Marital status, children | Omit | Not job-relevant; no statute located specifically banning the question — UNVERIFIED; the rule rests on minimisation [https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX%3A32016R0679] |
 | Codice fiscale, birth place | Omit | No application-stage purpose [https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX%3A32016R0679] |
 | Everything | Include only what the advert requires | Article 5(1)(c) GDPR: adequate, relevant and limited to what is necessary [https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX%3A32016R0679] |
@@ -49,10 +49,10 @@ A portal may legitimately hold identity data the CV must not carry: on inPA the 
 |---|---|---|
 | ClicLavoro Basilicata | Live | SPID to publish a CV and enter the region's Avvisi Pubblici [https://lavoro.regione.basilicata.it/servizio/cliclavoro-basilicata/] |
 | CPI (public employment centres) | Live | Registration at the CPI for the area of residence and release of the DID; orientation, short training, matching; EURES advisers operate in many CPIs [https://www.lavoro.gov.it/sportello-unico-digitale/ricerca-di-occupazione/ricerca-di-occupazione-e-assistenza-centri-limpiego]. Basilicata offices publish per-office contacts [https://www.agenziaregionalelab.it/centri-per-limpiego/] |
-| inPA | Live | SPID, CIE, CNS or eIDAS; the CV is compiled inside the portal, incomplete sections are flagged, a PDF can be downloaded [https://www.inpa.gov.it/faq-domande-e-risposte/]. The platform rests on Art. 35-ter D.Lgs. 165/2001 [https://www.inpa.gov.it/wp-content/uploads/2024/07/dfp_52963_Circolare_Portale_inPA_1_7_2022_signed.pdf] |
+| inPA | Live | SPID, CIE, CNS or eIDAS; the CV is compiled inside the portal and incomplete sections are flagged [https://www.inpa.gov.it/faq-domande-e-risposte/]. Whether a PDF download is available for every flow is `UNVERIFIED`. The platform rests on Art. 35-ter D.Lgs. 165/2001 [https://www.inpa.gov.it/wp-content/uploads/2024/07/dfp_52963_Circolare_Portale_inPA_1_7_2022_signed.pdf] |
 | EURES + Europass | Live, re-based | Jobseeker accounts closed on 31 March 2025; from 1 April 2025 Europass is the jobseeker platform, and a profile must be linked and shared with EURES to be visible to employers and EURES advisers [https://eures.europa.eu/looking-work-europe-heres-how-changes-eures-portal-affect-you-2025-03-18_it]. The "explicit consent" wording is UNVERIFIED [https://eures.europa.eu/eures-services/help-and-support_it] |
-| Indeed Italia | Live | .doc, .docx, .txt, .rtf, and PDF which is auto-converted [https://www.indeed.com/career-advice/resumes-cover-letters/how-to-upload-resume-to-indeed]; one file at a time, replaced on upload [https://support.indeed.com/hc/en-ca/articles/11314976176141-FAQs-Creating-Uploading-and-Managing-a-Resume-File]; screening software generally prefers .docx [https://it.indeed.com/guida-alla-carriera/cv-lettere-presentazione/software-ats-cv] |
-| LinkedIn | Live | The four most recently uploaded resumes are retained for reuse [https://www.linkedin.com/help/linkedin/answer/a512405]; a saved resume is not automatically sent with every application [https://www.linkedin.com/help/linkedin/answer/a506429] |
+| Indeed Italia | Live | `.docx` and PDF are common; some ATS may process `.docx` more easily. The current help page does not publish a universal extension list or upload ceiling [https://www.indeed.com/help/job-seekers/articles/11314976176141-domande-frequenti-creare-caricare-e-gestire-un-file-cv]; platform-specific instructions win |
+| LinkedIn | Live | The four most recently uploaded resumes are retained for reuse and the service recommends a file smaller than 2 MB [https://www.linkedin.com/help/linkedin/answer/a510363][https://www.linkedin.com/help/linkedin/answer/a512405]; a saved resume is not automatically sent with every application [https://www.linkedin.com/help/linkedin/answer/a506429]. This is a recommendation, not a verified hard upload limit |
 | InfoJobs Italia | Closed | Activity ended 31 December 2025; user data are deleted definitively at closure [https://assistenza.infojobs.it/hc/it/articles/23116648861084-CHIUSURA-INFOJOBS-ITALIA] |
 | InfoCamere | Not a channel | Registry lookup to check that an employer exists and its size only |
 
@@ -70,15 +70,15 @@ A portal may legitimately hold identity data the CV must not carry: on inPA the 
 
 **Resting on an expired basis — over-50 relief, Law 92/2012 art. 4(8)–(11)** [https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2012-06-28;092~art4]: a 50% reduction of employer contributions for 12 months for workers aged 50 or over who have been unemployed for more than 12 months, extended to 18 months on conversion to, or hire as, permanent. The same article applies those paragraphs "nel rispetto del regolamento (CE) n. 800/2008", and that regulation states it applies until 31 December 2013 [https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32008R0800]. Treat the relief as UNVERIFIED and do not count it in a strategy; confirm the current INPS "92-2012" module. Women-only and under-35 incentives are not interchangeable with it.
 
-**Why never on a CV.** The benefit is computed from the employer's contribution position, net employment increase and dismissal history — facts the candidate does not hold and cannot truthfully assert, and eligibility can change before hire. A CV is self-declared, so an incentive claim is either a factual error or an unenforceable promise. Incentives, channel selection, file naming and certificate checks belong in the internal delivery sheet only.
+**Why never on a CV.** The benefit is computed from the employer's contribution position, net employment increase and dismissal history — facts the candidate does not hold and cannot truthfully assert, and eligibility can change before hire. A CV is self-declared, so an incentive claim is either a factual error or an unenforceable promise. Incentives, channel selection, file naming and certificate checks belong in the internal delivery sheet only. The current ZES measure is time-bounded and has budget and administrative conditions; a consulente del lavoro or current INPS instruction must confirm any eligibility before it is discussed.
 
 ## 6. File size and format limits
 
 | Platform | Formats | Size / count | Status |
 |---|---|---|---|
-| Indeed | .doc, .docx, .txt, .rtf; PDF auto-converted [https://www.indeed.com/career-advice/resumes-cover-letters/how-to-upload-resume-to-indeed] | One file at a time; upload replaces the previous [https://support.indeed.com/hc/en-ca/articles/11314976176141-FAQs-Creating-Uploading-and-Managing-a-Resume-File] | The widely repeated 5 MB cap is not confirmed on Indeed's own help pages — UNVERIFIED |
-| LinkedIn | PDF, DOC and DOCX reported — UNVERIFIED | Four most recent retained [https://www.linkedin.com/help/linkedin/answer/a512405] | The 2 MB figure is third-party and conflicts with a reported 5 MB elsewhere; LinkedIn's pages checked publish no limit — UNVERIFIED |
-| inPA | CV compiled in the portal; PDF downloadable [https://www.inpa.gov.it/faq-domande-e-risposte/] | UNVERIFIED | Per-bando attachment rules prevail |
+| Indeed | `.docx` and PDF are common; some ATS may process `.docx` more easily [https://it.indeed.com/guida-alla-carriera/cv-lettere-presentazione/software-ats-cv] | The current help page does not publish a universal extension list or upload ceiling [https://www.indeed.com/help/job-seekers/articles/11314976176141-domande-frequenti-creare-caricare-e-gestire-un-file-cv] | Upload constraints remain `UNVERIFIED`; the advert and live portal win |
+| LinkedIn | PDF, DOC and DOCX reported — UNVERIFIED | Four most recent retained; LinkedIn recommends less than 2 MB [https://www.linkedin.com/help/linkedin/answer/a510363][https://www.linkedin.com/help/linkedin/answer/a512405] | Recommendation, not a verified hard upload limit |
+| inPA | CV compiled in the portal [https://www.inpa.gov.it/faq-domande-e-risposte/] | PDF download availability is `UNVERIFIED` | Per-bando attachment rules prevail |
 | ClicLavoro Basilicata | CV published in the portal; SPID [https://lavoro.regione.basilicata.it/servizio/cliclavoro-basilicata/] | UNVERIFIED | — |
 | EURES / Europass | Structured Europass fields linked to EURES [https://eures.europa.eu/looking-work-europe-heres-how-changes-eures-portal-affect-you-2025-03-18_it] | UNVERIFIED | — |
 
@@ -88,7 +88,7 @@ Where an advert names its own parser, file name, file type or size, the advert o
 
 - Italian section order and exact headings: convention, not sourced. UNVERIFIED.
 - Whether a portal CV is formally a *dichiarazione sostitutiva*: confirm per bando. UNVERIFIED.
-- Indeed and LinkedIn upload size limits: not published on the vendor pages checked. UNVERIFIED.
+- Indeed's upload ceiling and extension list are not published on the first-party help page checked; LinkedIn's less-than-2-MB value is a recommendation, not a verified hard limit.
 - ZES qualification for a given candidate, the unemployment-duration counting method and the current INPS procedure. UNVERIFIED.
 - Over-50 relief in Law 92/2012 art. 4(8)–(11): its cited basis, Regulation (EC) 800/2008, applied only until 31 December 2013. UNVERIFIED.
 - Two-page maximum: convention, not a rule. UNVERIFIED.

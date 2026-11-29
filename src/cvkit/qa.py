@@ -18,7 +18,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .model import CV, Finding
+from docx.oxml.ns import qn
+
+from .model import CV, Finding, validate
 
 #: A4 in points, and the point where the printable area ends with 14 mm margins.
 A4_WIDTH_PT = 595.28
@@ -86,10 +88,9 @@ def inspect_docx(path: str | Path, *, expect_tables: int | None = None,
                        f"{images} image(s) in a portal-facing document")
 
     # Text boxes and floating frames are invisible to most parsers.
-    xml = document.element.xml
     for tag, label in (("w:txbxContent", "text box"),
                        ("w:framePr", "floating frame")):
-        if tag in xml:
+        if next(document.element.iter(qn(tag)), None) is not None:
             level = "error" if variant in {"ats", "ats_en", "portal"} else "warning"
             report.add(level, "hidden-text-container", f"document contains a {label}")
 
@@ -199,11 +200,18 @@ def qa_cv(cv: CV, files: dict[str, Path], *, expect_pages: dict[str, int] | None
     portal = set(portal_names) if portal_names is not None else None
 
     model_report = Report(path="(model)")
-    if cv.contact.personal and (portal is None or portal):
-        model_report.add(
-            "info", "personal-data-present",
-            "the model declares personal data; it is rendered only by the designed "
-            "and appendix variants, never by a portal variant")
+    if cv:
+        model_report.findings.extend(validate(cv, variant="designed"))
+        if cv.contact.personal and (portal is None or portal):
+            model_report.add(
+                "info", "personal-data-present",
+                "the model declares personal data; it is rendered only by the designed "
+                "and appendix variants, never by a portal variant")
+        for index, (title, why) in enumerate(cv.verification_notes):
+            if title.strip() and why.strip():
+                model_report.add("warning", "unverified-claim",
+                                 "a verification note remains unresolved",
+                                 f"verification_notes[{index}]")
     reports.append(model_report)
 
     for name, path in files.items():

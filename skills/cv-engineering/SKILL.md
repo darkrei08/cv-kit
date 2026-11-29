@@ -78,8 +78,8 @@ files. Fix every error, review every warning.
 
 - PDF export tries Word, then `docx2pdf`, then LibreOffice, in that order (`_BACKEND_ORDER`, `src/cvkit/exporters.py`).
 - With none of them available the export raises `RuntimeError: no PDF backend worked`, and `build_all` records it in `BuildResult.notes` instead of failing: the `.docx` files exist, the PDFs do not.
-- Diagnose with `cvkit doctor` (implemented by `exporters.doctor()`): it reports Word, `docx2pdf`, LibreOffice, pandoc, `python-docx`, pillow, PyMuPDF and WeasyPrint.
-- Install LibreOffice — Windows `winget install TheDocumentFoundation.LibreOffice`; macOS `brew install --cask libreoffice`; Debian `sudo apt install libreoffice-writer`; Fedora `sudo dnf install libreoffice-writer`; Alpine `apk add libreoffice-writer`; Arch `sudo pacman -S libreoffice-fresh`.
+- Diagnose with `cvkit doctor` (implemented by `exporters.doctor()`): it reports Word, `docx2pdf`, LibreOffice, Java, Pandoc, Tesseract, Ghostscript, WeasyPrint, `python-docx`, Pillow and PyMuPDF.
+- Install the system engines when needed — Debian/Ubuntu `sudo apt install pandoc libreoffice-writer default-jre-headless tesseract-ocr tesseract-ocr-ita ghostscript`; Windows `winget install TheDocumentFoundation.LibreOffice` plus Pandoc/Tesseract/Ghostscript packages; macOS `brew install pandoc tesseract ghostscript` and `brew install --cask libreoffice`.
 - Or force the backend that does exist: `export_pdf(docx, backend="libreoffice")`.
 - LibreOffice pagination is "very close but not guaranteed identical to Word" (`src/cvkit/exporters.py`), so always re-run `cvkit qa` on the PDF that was actually produced.
 

@@ -1,0 +1,96 @@
+[
+  {
+    "file": "payslip-demo.pdf",
+    "media_type": "application/pdf",
+    "extraction": "deterministic text extraction; no inferred facts",
+    "chars": 890,
+    "signals": {
+      "emails": [],
+      "phones": [],
+      "years": [
+        "2025"
+      ],
+      "urls": []
+    },
+    "checks": {
+      "persona_demo": true,
+      "employer_demo": true,
+      "period_or_date": true,
+      "money_or_weeks": true
+    },
+    "excerpt": "CEDOLINO PAGA - DOCUMENTO SINTETICO DI TEST | Nessun dato reale - Persona DEMO - Periodo: 06/2025 | DATI LAVORATORE | Nome: PERSONA DEMO | Codice fiscale: DEMO00X00X000X | Qualifica: Manutentrice elettrica | Livello: 4 CCNL DEMO-MECCANICA | Rapporto: Tempo indeterminato - full time | DATI DATORE"
+  },
+  {
+    "file": "c2-storico-demo.pdf",
+    "media_type": "application/pdf",
+    "extraction": "deterministic text extraction; no inferred facts",
+    "chars": 773,
+    "signals": {
+      "emails": [],
+      "phones": [],
+      "years": [
+        "2025",
+        "2001",
+        "2005",
+        "2013"
+      ],
+      "urls": []
+    },
+    "checks": {
+      "persona_demo": true,
+      "employer_demo": true,
+      "period_or_date": true,
+      "money_or_weeks": false
+    },
+    "excerpt": "PERCORSO LAVORATORE / C2 STORICO - DOCUMENTO SINTETICO DI TEST | Nessun dato reale - Documento dimostrativo non valido | Titolare: PERSONA DEMO | Codice fiscale: DEMO00X00X000X | Centro per l'impiego: CPI DEMO BOLOGNA | Data estrazione: 30/06/2025 | RAPPORTI DI LAVORO COMUNICATI | Dal 01/01/20"
+  },
+  {
+    "file": "contributi-demo.pdf",
+    "media_type": "application/pdf",
+    "extraction": "deterministic text extraction; no inferred facts",
+    "chars": 1025,
+    "signals": {
+      "emails": [],
+      "phones": [],
+      "years": [
+        "2001",
+        "2002",
+        "2005",
+        "2006",
+        "2012",
+        "2013",
+        "2024",
+        "2025"
+      ],
+      "urls": []
+    },
+    "checks": {
+      "persona_demo": true,
+      "employer_demo": true,
+      "period_or_date": true,
+      "money_or_weeks": true
+    },
+    "excerpt": "ESTRATTO CONTO CONTRIBUTIVO - DOCUMENTO SINTETICO DI TEST | Nessun dato reale - Documento dimostrativo non valido | Titolare: PERSONA DEMO | Codice fiscale: DEMO00X00X000X | Gestione: Fondo pensioni lavoratori dipendenti (fixture) | PERIODI CONTRIBUTIVI | Periodo | Tipo contribuzione | Giorn"
+  },
+  {
+    "file": "ocr-payslip-demo.png",
+    "media_type": "image/*",
+    "extraction": "OCR via Tesseract (ita+eng); verify every extracted fact",
+    "chars": 335,
+    "signals": {
+      "emails": [],
+      "phones": [],
+      "years": [
+        "2025"
+      ],
+      "urls": []
+    },
+    "checks": {
+      "persona_demo": true,
+      "employer_demo": true,
+      "period_or_date": true,
+      "money_or_weeks": true
+    },
+    "excerpt": "CEDOLINO PAGA DEMO OCR |  | PERSONA DEMO |  | AZIENDA DEMO MANIFATTURA SRL | Periodo 06/2025 |  | Qualifica manutentrice elettrica - livello 4 | Ore ordinarie 168,00 - ore straordinarie 8,00 | Paga base 1.620,00 - indennita turno 145,00 | Contributi lavoratore 182,25 - IRPEF 285,40 | Netto a pagare 1."
+  }
+]

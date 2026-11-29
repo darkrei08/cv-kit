@@ -1,0 +1,194 @@
+{
+  "applied_suggestions": [
+    "SUG-001"
+  ],
+  "cv": {
+    "contact": {
+      "name": "Giulia Bianchi",
+      "headline": "Tecnica di manutenzione elettrica",
+      "subheadline": "Quadri di automazione · Ricerca guasti · Conduzione impianti",
+      "email": "persona.demo@example.invalid",
+      "phone": "+39 000 000 0000",
+      "location": "Bologna (BO), Italia",
+      "address": "Via Esempio 1 – 40100 Bologna (BO), Italia",
+      "personal": {
+        "Data e luogo di nascita": "01/01/1975 – Bologna (BO)",
+        "Stato civile": "Coniugata, due figli",
+        "Codice fiscale": "XXXXXX00X00X000X"
+      },
+      "photo": "",
+      "signature": "",
+      "place_date": "Bologna, settembre 2026"
+    },
+    "profile": "Tecnica di manutenzione elettrica con esperienza continuativa dal 2001 su quadri di automazione e impianti di processo. Dodici anni consecutivi nella stessa azienda manifatturiera, con passaggio da manutentrice a responsabile di linea. Abituata a turni, a interventi in fermo impianto e alla gestione autonoma dei guasti su PLC e inverter. Disponibile a trasferte.",
+    "experience": [
+      {
+        "period": "03/2013 – 06/2025",
+        "employer": "Industrie Esempio S.p.A.",
+        "role": "Manutentrice elettrica e responsabile di linea",
+        "sector": "Manifattura – imballaggi",
+        "location": "Bologna (BO)",
+        "contract": "Tempo indeterminato, full time. Cessato per riduzione del personale.",
+        "duties": [
+          "Manutenzione preventiva e correttiva su quadri di automazione, inverter e motori.",
+          "Ricerca guasti su impianti controllati da PLC e riduzione dei fermi macchina.",
+          "Coordinamento di due tecnici sulla linea di confezionamento."
+        ]
+      },
+      {
+        "period": "09/2005 – 02/2013",
+        "employer": "Impianti Esempio S.r.l.",
+        "role": "Elettricista installatrice",
+        "sector": "Installazione e manutenzione impianti",
+        "location": "Modena (MO)",
+        "contract": "Tempo determinato, full time, contratti rinnovati più volte.",
+        "duties": [
+          "Installazione e collaudo di quadri elettrici presso clienti industriali.",
+          "Lettura di schemi elettrici e posa di canalizzazioni e cablaggi."
+        ]
+      },
+      {
+        "period": "01/2001 – 08/2005",
+        "employer": "Prime esperienze – Bologna e provincia",
+        "role": "Apprendista elettricista e aiuto installatore",
+        "sector": "Elettrotecnica e installazione",
+        "location": "Bologna (BO)",
+        "contract": "Tempo determinato e apprendistato.",
+        "duties": [
+          "Aiuto installatore su impianti civili e industriali.",
+          "Preparazione di quadri, cablaggi e collaudi con il responsabile."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "title": "Aggiornamento per addetti al primo soccorso aziendale",
+        "year": "2019",
+        "where": "Ente accreditato – attestato conseguito"
+      },
+      {
+        "title": "Formazione per addetti alla prevenzione incendi",
+        "year": "2019",
+        "where": "Ente accreditato – attestato conseguito"
+      },
+      {
+        "title": "Diploma di istituto tecnico industriale, indirizzo elettrotecnico",
+        "year": "1998",
+        "where": "ITIS – Bologna"
+      }
+    ],
+    "skills": [
+      {
+        "label": "Manutenzione elettrica",
+        "text": "Quadri di automazione, inverter, motori, ricerca guasti, lettura di schemi elettrici, strumenti di misura."
+      },
+      {
+        "label": "Controllo di processo",
+        "text": "Programmazione di base di PLC, supervisione di linea, gestione allarmi e registri di manutenzione."
+      },
+      {
+        "label": "Sicurezza e organizzazione",
+        "text": "Procedure di isolamento, permessi di lavoro, sicurezza in fermo impianto, coordinamento di piccole squadre."
+      }
+    ],
+    "personal_skills": [
+      "Autonomia tecnica: interviene su un guasto e documenta l'intervento.",
+      "Continuità: dodici anni consecutivi nella stessa azienda.",
+      "Collaborazione con produzione e manutenzione meccanica su turni."
+    ],
+    "licences": [
+      "Patente di guida B.",
+      "Abilitazione PES/PAV per lavori elettrici.",
+      "Attestati di primo soccorso e antincendio (2019)."
+    ],
+    "licence_note": "Gli attestati vanno verificati con l'ente che li ha rilasciati prima di dichiararne la validità.",
+    "languages": [
+      {
+        "name": "Italiano",
+        "level": "Madrelingua"
+      },
+      {
+        "name": "Inglese",
+        "level": "Livello B1 – lettura di manuali tecnici"
+      }
+    ],
+    "availability": [
+      "Disponibile full-time, su turni, anche notturni e nei fine settimana.",
+      "Disponibile a trasferte e a interventi programmati in fermo impianto."
+    ],
+    "keywords": "quadri di automazione, inverter, PLC, motori elettrici, ricerca guasti, schemi elettrici, strumenti di misura, manutenzione preventiva, isolamento e permessi di lavoro, coordinamento squadre",
+    "motivation": [
+      [
+        "1. Manutenzione che riduce i fermi macchina",
+        "Dodici anni sulla stessa linea di confezionamento: gli interventi ricorrenti, le cause dei fermi e le soluzioni sono già noti, senza formazione iniziale."
+      ],
+      [
+        "2. Continuità dimostrabile",
+        "Dodici anni consecutivi nella stessa azienda, con passaggio da manutentrice a responsabile di linea: dati verificabili, non autodichiarati."
+      ],
+      [
+        "3. Operativa dal primo giorno",
+        "Abilitazione per lavori elettrici già posseduta, esperienza su turni e in fermo impianto, disponibilità a trasferte."
+      ]
+    ],
+    "sectors": [
+      [
+        "Manutenzione elettrica industriale",
+        "Quadri, inverter, motori, ricerca guasti, PLC.",
+        "Manutentrice elettrica, tecnica di impianti, addetta al collaudo."
+      ],
+      [
+        "Installazione e collaudo impianti",
+        "Quadri elettrici presso clienti industriali, cablaggi, collaudi.",
+        "Installatrice elettrica, tecnica di cantiere, collaudatrice."
+      ],
+      [
+        "Conduzione e supervisione di linea",
+        "Responsabile di linea, coordinamento di due tecnici, registri di manutenzione.",
+        "Capoturno, responsabile di linea, coordinatrice di manutenzione."
+      ]
+    ],
+    "letter": {
+      "subject": "Candidatura spontanea – tecnica di manutenzione elettrica",
+      "greeting": "Gentile Responsabile,",
+      "paragraphs": [
+        "Gentile Responsabile, mi chiamo Giulia Bianchi e propongo la mia candidatura per una posizione di manutenzione elettrica industriale.",
+        "Ho esperienza continuativa dal 2001, con dodici anni consecutivi nella stessa azienda manifatturiera come manutentrice elettrica e responsabile di linea: manutenzione su quadri di automazione, inverter e motori, ricerca guasti su impianti controllati da PLC e coordinamento di due tecnici sulla linea di confezionamento.",
+        "Ho l'abilitazione per lavori elettrici e gli attestati di primo soccorso e antincendio conseguiti nel 2019. Sono disponibile a turni, anche notturni, e a trasferte per interventi in fermo impianto.",
+        "Resto a disposizione per un colloquio tecnico o per una prova pratica."
+      ],
+      "closing": "Ringrazio per l'attenzione e porgo distinti saluti.",
+      "variants": [
+        [
+          "Variante A – manutenzione elettrica industriale",
+          [
+            "Dodici anni sulla stessa linea di confezionamento.",
+            "Riduzione dei fermi macchina tramite manutenzione preventiva.",
+            "Disponibile a prova pratica su quadri di automazione."
+          ]
+        ],
+        [
+          "Variante B – installazione e collaudo",
+          [
+            "Sei anni di installazione di quadri elettrici presso clienti industriali.",
+            "Lettura di schemi, cablaggi, collaudo e messa in servizio."
+          ]
+        ]
+      ]
+    },
+    "lang": "it",
+    "hide_education_years_in_ats": true,
+    "labels": {},
+    "privacy_notice": "",
+    "verification_notes": [
+      [
+        "Validità degli attestati",
+        "Confermare con l'ente che ha rilasciato gli attestati del 2019 la data di scadenza e l'eventuale aggiornamento dovuto prima di dichiararli validi."
+      ],
+      [
+        "Codice fiscale di esempio",
+        "Nel file dimostrativo il codice fiscale è un segnaposto: viene usato solo per verificare che i controlli automatici lo escludano dalle versioni per i portali."
+      ]
+    ]
+  }
+}

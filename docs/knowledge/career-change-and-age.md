@@ -51,9 +51,11 @@ three to five bullets each, with machines and processes named.
 
 ## What to do about age
 
-Age discrimination in hiring is documented by field experiments and official reports;
-it is not a suspicion. It is also illegal in access to employment in the European
-Union, which changes nothing about whether it happens.
+Age discrimination in hiring is documented by official European evidence and research;
+it is not a reason to invent a claim about a candidate. EU equal-treatment law prohibits
+age discrimination in access to employment and selection, while allowing narrowly
+justified age differences when they pursue a legitimate employment or labour-market aim
+and are proportionate ([Directive 2000/78/EC, arts. 3 and 6](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32000L0078); [Italian D.Lgs. 216/2003, art. 3](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-07-09;216~art3)). The exception is a legal boundary for employers, not a reason to print age on a CV.
 
 The document-level countermeasures that actually do something:
 
@@ -94,15 +96,15 @@ differ by subject and by the rules in force when the course was taken:
 
 | Subject | Cycle to verify | Source |
 |---|---|---|
-| Workplace first aid | 3 years (Italian rule) | D.M. 388/2003 |
+| Workplace first aid | `UNVERIFIED` here; confirm the current update interval on the applicable rule and certificate | D.M. 388/2003 |
 | Fire-fighting officer | Periodic, by risk level; the 2021 decrees replaced the 1998 rules | D.M. 2 September 2021 |
-| General and specific worker safety training | 6 hours every 5 years | State–Regions agreement, 17 April 2025 |
+| General worker safety training | Permanent training credit under the 17 April 2025 State–Regions agreement; retain the certificate and verify the role-specific requirements | [ASR 59/CSR, 17 April 2025](https://www.lavoro.gov.it/temi-e-priorita/salute-e-sicurezza/focus/pagine/accordo-stato-regioni-del-17042025-materia-di-formazione) |
+| Specific worker safety training | Periodic update applies; exact hours and risk class remain `UNVERIFIED` until Allegato I, Parte II, 2.1 is checked | [ASR 59/CSR, 17 April 2025](https://www.lavoro.gov.it/temi-e-priorita/salute-e-sicurezza/focus/pagine/accordo-stato-regioni-del-17042025-materia-di-formazione) |
 | Forklift authorisation | Periodic renewal, with a practical component | current State–Regions agreement |
 | Professional driver qualification (CQC) | Periodic course; a long expiry triggers a revision exam | MIT / national driving portal |
 | Welder qualification (ISO 9606-1) | By process and range, not automatically three years | certification body scheme |
 
-Mark every row `UNVERIFIED` until the certificate itself has been read. A refresh
-interval quoted from memory is exactly the kind of claim that collapses in an interview.
+Mark every row `UNVERIFIED` until the certificate itself and the current applicable rule have been read. A course date proves attendance; it does not prove current validity. A refresh interval quoted from memory is exactly the kind of claim that collapses in an interview.
 
 ## Wording: what helps and what disqualifies
 
@@ -122,8 +124,8 @@ looks like concealment.
 
 ## A note on the record itself
 
-In several European countries a public employment service can issue a work-history
-record listing employers, dates, contract types and occupational classifications. Where
-that exists, it settles arguments — and it means a CV that disagrees with it is not
-merely inaccurate but risky. Build the CV from that record, and keep the differences
-between the CV and any earlier version written down where the candidate can see them.
+Some public employment services can issue a work-history record listing employers, dates,
+contract types and occupational classifications. Where that service exists, it is a
+chronology source, not proof of duties or performance. Build the CV from the record,
+keep differences between the CV and earlier versions visible to the candidate, and mark
+any conflict for human review instead of silently choosing one date.

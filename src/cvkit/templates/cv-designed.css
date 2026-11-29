@@ -24,7 +24,7 @@ body { margin: 0; }
 
 h1 {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 21pt;
+  font-size: 19pt;
   font-weight: bold;
   color: #14395F;
   margin: 0 0 1pt 0;
@@ -39,7 +39,7 @@ h1 {
 
 .headline {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 12pt;
+  font-size: 11pt;
   font-weight: bold;
   color: #1F2933;
   margin: 0;
@@ -66,7 +66,7 @@ h2 {
   letter-spacing: 0.3pt;
   color: #14395F;
   border-bottom: 0.6pt solid #0F6E6E;
-  margin: 9pt 0 4pt 0;
+  margin: 6pt 0 3pt 0;
   page-break-after: avoid;
 }
 
@@ -75,7 +75,7 @@ h3 {
   font-size: 10pt;
   font-weight: bold;
   color: #14395F;
-  margin: 6pt 0 0 0;
+  margin: 3pt 0 0 0;
   page-break-after: avoid;
 }
 
@@ -106,12 +106,29 @@ ul {
   list-style-type: disc;
 }
 
-li { margin: 0 0 1pt 0; page-break-inside: avoid; }
+li { margin: 0 0 0.2pt 0; page-break-inside: avoid; }
 
 li::marker { color: #0F6E6E; }
 li .lead { font-weight: bold; color: #14395F; }
 
 .job { page-break-inside: avoid; }
+
+.keep-together { page-break-inside: avoid; }
+
+.designed-tail {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  page-break-inside: avoid;
+}
+
+.tail-column {
+  display: table-cell;
+  width: 50%;
+  vertical-align: top;
+}
+
+.tail-column + .tail-column { padding-left: 4mm; }
 
 .small { font-size: 8.5pt; color: #5B6770; }
 
@@ -135,7 +152,7 @@ li .lead { font-weight: bold; color: #14395F; }
 
 .facts th {
   text-align: left;
-  font-size: 9pt;
+  font-size: 9.2pt;
   font-weight: bold;
   color: #14395F;
   width: 34mm;

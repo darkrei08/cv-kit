@@ -1,0 +1,13 @@
+  timeline skipped: Mermaid CLI not found. Install it with:
+  npm install -g @mermaid-js/mermaid-cli
+written to artifacts/document-platform-verification/output/cv-build:
+  Bianchi_Giulia_CV_APPENDIX.pdf               appendix
+  Bianchi_Giulia_CV_ATS.pdf                    ats
+  Bianchi_Giulia_CV_ATS.docx                   ats.docx
+  Bianchi_Giulia_CV_DESIGNED.pdf               designed
+  Bianchi_Giulia_CV_DESIGNED.docx              designed.docx
+  Bianchi_Giulia_CV_Fascicolo.pdf              fascicolo
+  Bianchi_Giulia_CV_Fascicolo.docx             fascicolo.docx
+  Bianchi_Giulia_CV_LETTERS.pdf                letters
+  Bianchi_Giulia_CV_Master.docx                master
+  Bianchi_Giulia_CV_MOTIVATION.pdf             motivation

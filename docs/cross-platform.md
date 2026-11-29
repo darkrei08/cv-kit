@@ -26,15 +26,18 @@ as passed.
 
 ### PDF export, best fidelity
 
+These are alternative PDF backends, not setup prerequisites:
+
 | System | Backend | What to install |
 |---|---|---|
-| Windows | `word` (Word through COM, driven by PowerShell) | Microsoft Office |
-| Windows / macOS | `docx2pdf` | `pip install "cvkit[pdf]"` and Microsoft Word |
-| all | `libreoffice` | see below |
+| Windows | `word` (Word through COM, driven by PowerShell) | Microsoft Office, if available |
+| Windows / macOS | `docx2pdf` | `pip install "cvkit[pdf]"` and Microsoft Word, if available |
+| all | `libreoffice` | see below, if an office-compatible DOCX route is needed |
 
 `cvkit build` probes the backends in that order and uses the first one that works.
 `cvkit doctor` prints which ones this machine has. On Linux, LibreOffice is the
-supported PDF backend; Word and `docx2pdf` are not expected to work there.
+supported PDF backend; Word and `docx2pdf` are not expected to work there. The
+Python build, QA checks, and HTML route do not require Microsoft Office or LibreOffice.
 
 If a native Linux package is not available, the Flatpak build is a supported
 alternative:
@@ -98,11 +101,51 @@ Pandoc is optional: without it, `cvkit` falls back to a built-in extractor that 
 paragraphs and table cells with `python-docx`. The output is slightly plainer and
 still correct.
 
+### Source conversion and OCR
+
+`cvkit update` accepts DOCX, DOCM, legacy DOC, ODT, RTF, HTML, Markdown, text, PDF,
+and common image files. Pandoc handles markup and RTF/ODT sources when available;
+LibreOffice handles legacy Office files and is the fallback for ODT. Install both on
+Debian/Ubuntu with:
+
+```bash
+sudo apt install pandoc libreoffice-writer default-jre-headless
+```
+
+Scanned PDFs and image sources are rasterized with PyMuPDF and read by Tesseract.
+Install the executable and the Italian language data when processing Italian CVs:
+
+```bash
+sudo apt install tesseract-ocr tesseract-ocr-ita
+```
+
+The extracted artifact records that OCR was used. OCR output is evidence for review,
+not an automatically verified CV fact.
+
+### PDF normalization
+
+Ghostscript is optional. It is not inserted into the default PDF route because it can
+rewrite metadata and pagination. Use it explicitly after a successful export:
+
+```bash
+sudo apt install ghostscript
+cvkit build my-cv -o out --normalize-pdf
+cvkit html my-cv -o out --normalize-pdf
+cvkit update my-cv source.pdf -o out --normalize-pdf
+```
+
+`cvkit doctor` reports Java, Pandoc, LibreOffice, Tesseract, Ghostscript, and
+WeasyPrint separately. Java is advisory: LibreOffice Writer conversions do not always
+need it, while some LibreOffice filters do.
+
 ### The HTML variant
 
 ```bash
 python -m pip install -e ".[html]"
 ```
+
+Use `--normalize-pdf` on `cvkit html` when a Ghostscript-normalized PDF is required.
+Ghostscript is optional and is not part of the default HTML or DOCX/PDF route.
 
 WeasyPrint needs system libraries on Linux:
 
@@ -116,6 +159,36 @@ sudo pacman -S pango cairo
 # macOS
 brew install pango libffi
 ```
+
+The Python extra does not install the native Pango/GObject libraries. On a machine
+where they are missing, `cvkit doctor` reports WeasyPrint as unavailable and the
+HTML-dependent tests are skipped; the DOCX/PDF LibreOffice route remains separate.
+Install the native libraries first when the HTML-to-PDF route is required, following
+WeasyPrint's platform-specific installation instructions.
+
+On Windows, WeasyPrint 70 requires a GTK3 runtime. Set
+`WEASYPRINT_DLL_DIRECTORIES` to the GTK3 directory containing the runtime DLLs before
+running Python, for example in PowerShell:
+
+```powershell
+$env:WEASYPRINT_DLL_DIRECTORIES = "C:\path\to\GTK3\bin"
+```
+
+Do not prepend the Tesseract installation directory to `PATH`. Some Tesseract bundles
+ship GTK DLLs that conflict with WeasyPrint; keep Tesseract later in `PATH` instead.
+If PyMuPDF fails to import because VC++ runtime DLLs are missing, install the
+`msvc-runtime` Python package. These are Windows runtime fixes, not additional cv-kit
+features.
+
+For the verified Windows setup, the GitHub CLI winget ID is `GitHub.cli`;
+`GitHub.GitHubCLI` does not exist. After authentication, run `gh auth setup-git` to
+configure Git as a GitHub CLI credential helper.
+
+The optional Windows engines were intentionally not treated as prerequisites. In the
+verified setup, LibreOffice with `--scope user` had no applicable installer; Microsoft
+Office was unavailable without a licence, and the available Ghostscript and Temurin
+JDK installation paths required elevation. `cvkit` does not require any of them for
+its Python build, QA, or WeasyPrint HTML route.
 
 ### Timeline diagrams
 
@@ -161,14 +234,18 @@ accept the substitution — the quality checks will tell you if the page count c
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs two jobs:
+`.github/workflows/ci.yml` runs three jobs:
 
 - **test**: unit tests and a document-only build on Ubuntu, macOS and Windows across
-  Python 3.10 to 3.13. No office suite, so it is fast and always runs.
+  Python 3.10 to 3.13. No office suite, so it is fast and always runs. HTML-dependent
+  tests skip when the runner lacks WeasyPrint's native Pango/GObject libraries.
 - **office**: installs LibreOffice on all three systems and runs the full pipeline,
   including the page-count checks, then uploads the produced files as artifacts. This
-  is the job that proves the cross-platform claim.
+  is the job that proves the cross-platform DOCX/PDF claim.
+- **engines**: installs Pandoc, LibreOffice, Java, Tesseract, Ghostscript, and the
+  Python QA/HTML extras on Ubuntu, then runs the engine-backed tests and full demo.
 
 Word cannot be installed on a hosted runner, so the Word backend is exercised only on
 a developer machine. The LibreOffice backend is the portable one and is what CI
-verifies on every system.
+verifies on every system. The external engine job covers the Linux-only system-engine
+integration path.

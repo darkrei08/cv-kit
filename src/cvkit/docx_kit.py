@@ -73,8 +73,10 @@ def make_style(doc, name: str, size: float, *, bold: bool = False, italic: bool 
                after: float = 2, line: float = 1.06, allcaps: bool = False,
                indent: float | None = None, hanging: float | None = None,
                keep_next: bool = False, base: str = "Normal"):
-    if name in [s.name for s in doc.styles]:
+    try:
         return doc.styles[name]
+    except KeyError:
+        pass
     style = doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
     style.base_style = doc.styles[base]
     style.quick_style = True
@@ -344,9 +346,6 @@ def add_picture_safely(paragraph, path: str | Path, width_mm: float) -> bool:
     A broken or missing photograph is a cosmetic problem: it must not abort the build
     of a document whose factual content is fine.
     """
-    ok, _ = is_readable_image(path)
-    if not ok:
-        return False
     try:
         paragraph.add_run().add_picture(str(path), width=Mm(width_mm))
     except Exception:
