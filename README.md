@@ -42,7 +42,7 @@ The extras are:
 System engines are optional and are detected by `cvkit doctor`:
 
 ```bash
-# Debian/Ubuntu
+# Debian/Ubuntu: install only the optional engines you need
 sudo apt install pandoc libreoffice-writer default-jre-headless \
   tesseract-ocr tesseract-ocr-ita ghostscript
 ```
@@ -51,6 +51,21 @@ sudo apt install pandoc libreoffice-writer default-jre-headless \
 - Tesseract reads scanned PDFs and image documents with Italian and English language data.
 - WeasyPrint is installed by `cvkit[html]`.
 - Ghostscript is used only when `--normalize-pdf` is requested.
+- Microsoft Office, LibreOffice, Ghostscript, and a Temurin JDK are not required for the
+  Python build, QA, or HTML route.
+
+#### Verified Windows setup notes
+
+The verified Windows development setup uses `python -m pip install -e "[all,dev]"`.
+If PyMuPDF cannot load because VC++ runtime DLLs are missing, install the
+`msvc-runtime` Python package. WeasyPrint 70 also needs a GTK3 runtime; set
+`WEASYPRINT_DLL_DIRECTORIES` to the GTK3 directory containing its DLLs before running
+`cvkit`. Do not prepend Tesseract's installation directory to `PATH`: some Tesseract
+bundles include GTK DLLs that conflict with WeasyPrint. Keep it later in `PATH`.
+
+For GitHub CLI, the winget package ID is `GitHub.cli`; `GitHub.GitHubCLI` does not
+exist. After authenticating, run `gh auth setup-git` so Git uses the GitHub CLI
+credential helper.
 
 ### 2. Create a project
 

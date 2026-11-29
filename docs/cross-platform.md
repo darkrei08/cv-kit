@@ -26,15 +26,18 @@ as passed.
 
 ### PDF export, best fidelity
 
+These are alternative PDF backends, not setup prerequisites:
+
 | System | Backend | What to install |
 |---|---|---|
-| Windows | `word` (Word through COM, driven by PowerShell) | Microsoft Office |
-| Windows / macOS | `docx2pdf` | `pip install "cvkit[pdf]"` and Microsoft Word |
-| all | `libreoffice` | see below |
+| Windows | `word` (Word through COM, driven by PowerShell) | Microsoft Office, if available |
+| Windows / macOS | `docx2pdf` | `pip install "cvkit[pdf]"` and Microsoft Word, if available |
+| all | `libreoffice` | see below, if an office-compatible DOCX route is needed |
 
 `cvkit build` probes the backends in that order and uses the first one that works.
 `cvkit doctor` prints which ones this machine has. On Linux, LibreOffice is the
-supported PDF backend; Word and `docx2pdf` are not expected to work there.
+supported PDF backend; Word and `docx2pdf` are not expected to work there. The
+Python build, QA checks, and HTML route do not require Microsoft Office or LibreOffice.
 
 If a native Linux package is not available, the Flatpak build is a supported
 alternative:
@@ -142,6 +145,7 @@ python -m pip install -e ".[html]"
 ```
 
 Use `--normalize-pdf` on `cvkit html` when a Ghostscript-normalized PDF is required.
+Ghostscript is optional and is not part of the default HTML or DOCX/PDF route.
 
 WeasyPrint needs system libraries on Linux:
 
@@ -161,6 +165,30 @@ where they are missing, `cvkit doctor` reports WeasyPrint as unavailable and the
 HTML-dependent tests are skipped; the DOCX/PDF LibreOffice route remains separate.
 Install the native libraries first when the HTML-to-PDF route is required, following
 WeasyPrint's platform-specific installation instructions.
+
+On Windows, WeasyPrint 70 requires a GTK3 runtime. Set
+`WEASYPRINT_DLL_DIRECTORIES` to the GTK3 directory containing the runtime DLLs before
+running Python, for example in PowerShell:
+
+```powershell
+$env:WEASYPRINT_DLL_DIRECTORIES = "C:\path\to\GTK3\bin"
+```
+
+Do not prepend the Tesseract installation directory to `PATH`. Some Tesseract bundles
+ship GTK DLLs that conflict with WeasyPrint; keep Tesseract later in `PATH` instead.
+If PyMuPDF fails to import because VC++ runtime DLLs are missing, install the
+`msvc-runtime` Python package. These are Windows runtime fixes, not additional cv-kit
+features.
+
+For the verified Windows setup, the GitHub CLI winget ID is `GitHub.cli`;
+`GitHub.GitHubCLI` does not exist. After authentication, run `gh auth setup-git` to
+configure Git as a GitHub CLI credential helper.
+
+The optional Windows engines were intentionally not treated as prerequisites. In the
+verified setup, LibreOffice with `--scope user` had no applicable installer; Microsoft
+Office was unavailable without a licence, and the available Ghostscript and Temurin
+JDK installation paths required elevation. `cvkit` does not require any of them for
+its Python build, QA, or WeasyPrint HTML route.
 
 ### Timeline diagrams
 
