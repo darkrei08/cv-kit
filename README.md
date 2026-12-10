@@ -13,6 +13,12 @@ The project keeps facts, layout, guidance, and quality checks separate:
 - `cvkit update` records extracted evidence and proposed changes separately before a
   human accepts anything.
 
+## Architecture
+
+![cv-kit architecture: cv_data.py facts through renderers and QA checks to the CV set, with cvkit update behind a human gate](docs/archify/cv-kit.svg)
+
+Facts, layout, guidance, and QA stay separate: `cv_data.py` is the source of truth, renderers produce every variant, QA blocks defective files, and `cvkit update` records proposals before any human accepts them.
+
 ## Quick path
 
 ### 1. Install
